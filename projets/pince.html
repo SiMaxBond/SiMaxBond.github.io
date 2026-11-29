@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pince pour bras robotique spatial · Maxime Bondil</title>
+<meta name="description" content="Concevoir une pince légère, sans frottement et capable d'encaisser 2000 N, pour un bras robotique destiné à l'espace.">
+<meta property="og:title" content="Pince pour bras robotique spatial · Maxime Bondil">
+<meta property="og:description" content="Concevoir une pince légère, sans frottement et capable d'encaisser 2000 N, pour un bras robotique destiné à l'espace.">
+<meta property="og:image" content="https://simaxbond.github.io/assets/img/photo.png">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../index.html">Maxime Bondil<span>.</span></a>
+  <nav><a href="../index.html#projets">Projets</a><a href="../index.html#apropos">À propos</a><a href="../index.html#contact">Contact</a><span class="lang"><b>FR</b> / <a href="../en/projects/pince.html" hreflang="en">EN</a></span></nav>
+</div></header>
+<main>
+<div class="wrap">
+  <a class="back" href="../index.html#projets">← Tous les projets</a>
+  <section class="phero">
+    <div>
+      <div class="eyebrow">Stage de 4e année · Fluid Wire Robotics, Pise</div>
+      <h1 style="font-size:clamp(2rem,4vw,3rem)">Pince pour bras robotique spatial</h1>
+      <p class="lead">Concevoir une pince légère, sans frottement et capable d'encaisser 2000 N, pour un bras robotique destiné à l'espace.</p>
+    </div>
+    <img src="../assets/img/pince-vue-3d.jpg" alt="Pince pour bras robotique spatial">
+  </section>
+  <div class="prose">
+    <h2>Le défi</h2><p>Fluid Wire Robotics conçoit des bras sans moteur dans les articulations : tout est transmis par câbles depuis un boîtier déporté, ce qui permet de travailler en zone radioactive, en atmosphère explosive ou dans le vide spatial.</p><p>La pince devait être la plus légère possible pour réduire le coût de lancement, limiter les frottements (une microparticule en orbite devient un projectile), tenir dans un cylindre de 160 mm de diamètre et résister aux 2000 N du piston central.</p><h2>Deux architectures comparées</h2><div class="cmp"><table><thead><tr><th></th><th>Pince linéaire · Slider2</th><th class="win">Pince non linéaire · Crank7</th></tr></thead><tbody><tr><th>Principe</th><td>Glissières et plans inclinés</td><td class="win">Deux pivots reliés par une tige</td></tr><tr><th>Masse</th><td>750 g</td><td class="win">900 g</td></tr><tr><th>Force exploitée</th><td>Limitée par les guides LMUF6</td><td class="win">Totalité des 2000 N</td></tr><tr><th>Déformation (FEA)</th><td>2,59 mm, risque de blocage</td><td class="win">Sous les limites élastiques</td></tr></tbody></table></div></div>
+  <div class="figs"><figure><img src="../assets/img/pince-schema-slider2.jpg" alt="Schéma cinématique de Slider2." loading="lazy"><figcaption>Schéma cinématique de Slider2.</figcaption></figure><figure><img src="../assets/img/pince-elements-finis.jpg" alt="Contraintes de Von Mises sous 2000 N : maximum 458 MPa." loading="lazy"><figcaption>Contraintes de Von Mises sous 2000 N : maximum 458 MPa.</figcaption></figure></div>
+  <div class="prose"><h2>Validation et résultat</h2><p>Le calcul par éléments finis a été vérifié par la théorie des poutres d'Euler-Bernoulli sur la pièce critique (« bridge ») : les deux méthodes concordent. Crank7 a été retenue comme la solution la plus robuste. Les plans et fichiers STEP sont partis à l'usine et les composants sont commandés pour le prototype.</p>
+    <div class="skills"><span>Conception mécanique</span><span>Dimensionnement</span><span>Éléments finis</span><span>Choix de roulements</span><span>Spatial</span></div>
+  </div>
+  <nav class="next"><a href="veille-mondiale.html">← Veille mondiale automatisée</a><a href="changeur-outil.html">Changeur d'outil automatique pour UR5e →</a></nav>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Maxime Bondil</span><span><a href="https://github.com/SiMaxBond">GitHub</a></span></div></footer>
+</body>
+</html>

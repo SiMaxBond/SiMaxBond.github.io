@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gripper for a space robotic arm · Maxime Bondil</title>
+<meta name="description" content="Design a light, low-friction gripper able to withstand 2000 N, for a robotic arm meant for space.">
+<meta property="og:title" content="Gripper for a space robotic arm · Maxime Bondil">
+<meta property="og:description" content="Design a light, low-friction gripper able to withstand 2000 N, for a robotic arm meant for space.">
+<meta property="og:image" content="https://simaxbond.github.io/assets/img/photo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../../en/index.html">Maxime Bondil<span>.</span></a>
+  <nav><a href="../../en/index.html#projets">Projects</a><a href="../../en/index.html#apropos">About</a><a href="../../en/index.html#contact">Contact</a><span class="lang"><a href="../../projets/pince.html" hreflang="fr">FR</a> / <b>EN</b></span></nav>
+</div></header>
+<main>
+<div class="wrap">
+  <a class="back" href="../index.html#projets">← All projects</a>
+  <section class="phero">
+    <div>
+      <div class="eyebrow">4th-year internship · Fluid Wire Robotics, Pisa</div>
+      <h1 style="font-size:clamp(2rem,4vw,3rem)">Gripper for a space robotic arm</h1>
+      <p class="lead">Design a light, low-friction gripper able to withstand 2000 N, for a robotic arm meant for space.</p>
+    </div>
+    <img src="../../assets/img/pince-vue-3d.jpg" alt="Gripper for a space robotic arm">
+  </section>
+  <div class="prose">
+    <h2>The challenge</h2><p>Fluid Wire Robotics builds arms with no motors in the joints: everything is driven by cables from a remote box, so the arm can work in radioactive areas, explosive atmospheres or the vacuum of space.</p><p>The gripper had to be as light as possible to cut launch costs, minimise friction (a microparticle in orbit becomes a projectile), fit in a 160 mm diameter cylinder and withstand the 2000 N of the central piston.</p><h2>Two architectures compared</h2><div class="cmp"><table><thead><tr><th></th><th>Linear gripper · Slider2</th><th class="win">Non-linear gripper · Crank7</th></tr></thead><tbody><tr><th>Principle</th><td>Slides and inclined planes</td><td class="win">Two pivots linked by a rod</td></tr><tr><th>Mass</th><td>750 g</td><td class="win">900 g</td></tr><tr><th>Usable force</th><td>Limited by LMUF6 guides</td><td class="win">Full 2000 N</td></tr><tr><th>Deformation (FEA)</th><td>2.59 mm, risk of jamming</td><td class="win">Within elastic limits</td></tr></tbody></table></div></div>
+  <div class="figs"><figure><img src="../../assets/img/pince-schema-slider2.jpg" alt="Kinematic diagram of Slider2." loading="lazy"><figcaption>Kinematic diagram of Slider2.</figcaption></figure><figure><img src="../../assets/img/pince-elements-finis.jpg" alt="Von Mises stress under 2000 N: 458 MPa maximum." loading="lazy"><figcaption>Von Mises stress under 2000 N: 458 MPa maximum.</figcaption></figure></div>
+  <div class="prose"><h2>Validation and outcome</h2><p>The finite element results were checked against Euler-Bernoulli beam theory on the critical part (the “bridge”), and both methods agree. Crank7 was selected as the most robust design. Drawings and STEP files went to the factory and parts are ordered for the prototype.</p>
+    <div class="skills"><span>Mechanical design</span><span>Sizing</span><span>Finite elements</span><span>Bearing selection</span><span>Space</span></div>
+  </div>
+  <nav class="next"><a href="veille-mondiale.html">← Automated world news monitor</a><a href="changeur-outil.html">Automatic tool changer for a UR5e →</a></nav>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Maxime Bondil</span><span><a href="https://github.com/SiMaxBond">GitHub</a></span></div></footer>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changeur d'outil automatique pour UR5e · Maxime Bondil</title>
+<meta name="description" content="Permettre à un bras collaboratif UR5e de saisir et d'échanger seul des objets et des échantillons de matière, de façon sûre et rapide.">
+<meta property="og:title" content="Changeur d'outil automatique pour UR5e · Maxime Bondil">
+<meta property="og:description" content="Permettre à un bras collaboratif UR5e de saisir et d'échanger seul des objets et des échantillons de matière, de façon sûre et rapide.">
+<meta property="og:image" content="https://simaxbond.github.io/assets/img/photo.png">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../index.html">Maxime Bondil<span>.</span></a>
+  <nav><a href="../index.html#projets">Projets</a><a href="../index.html#apropos">À propos</a><a href="../index.html#contact">Contact</a><span class="lang"><b>FR</b> / <a href="../en/projects/changeur-outil.html" hreflang="en">EN</a></span></nav>
+</div></header>
+<main>
+<div class="wrap">
+  <a class="back" href="../index.html#projets">← Tous les projets</a>
+  <section class="phero">
+    <div>
+      <div class="eyebrow">Projet d'école à 4 étudiants · client Renault</div>
+      <h1 style="font-size:clamp(2rem,4vw,3rem)">Changeur d'outil automatique pour UR5e</h1>
+      <p class="lead">Permettre à un bras collaboratif UR5e de saisir et d'échanger seul des objets et des échantillons de matière, de façon sûre et rapide.</p>
+    </div>
+    <img src="../assets/img/atc-cellule-ur5e.jpg" alt="Changeur d'outil automatique pour UR5e">
+  </section>
+  <div class="prose">
+    <h2>Le défi</h2><p>Deux objectifs : concevoir un changeur d'outil automatique sûr, rapide, léger et compact, et un porte-échantillons plus ergonomique qui accueille davantage d'échantillons. J'ai participé à l'ensemble du projet, de l'état de l'art aux prototypes.</p><h2>Contraintes de conception</h2><p>Le changeur d'outil devait composer avec l'incertitude de repérage dans l'espace : la position de la bibliothèque (environ 3 mm) et celle du robot s'additionnent, soit jusqu'à 6 mm d'écart en translation et 12° en rotation. Il devait aussi rester mécaniquement le plus simple possible : pas de moteur ni d'électronique dans la bibliothèque, seulement un électroaimant et un bouton de détection côté robot.</p><div class="pc"><div><h3>Ce que ça permet</h3><ul><li>Bibliothèque sans électronique, montée sur profilés, que l'opérateur peut déplacer et repositionner sans calibration fine.</li><li>Système passif et robuste : des chanfreins de 12 mm recentrent l'outil tout seuls à l'approche.</li><li>Une seule fixation pour tous les objets, réels ou imprimés, et peu de pièces à fabriquer.</li></ul></div><div><h3>Ce que ça impose</h3><ul><li>Des guidages et chanfreins plus grands, donc un changeur plus encombrant.</li><li>Un bouton de détection pour confirmer que l'outil est bien en place.</li><li>Une précision finale limitée par la géométrie, sans correction active.</li></ul></div></div><h2>Démarche</h2><ul><li><strong>Changeur d'outil :</strong> une pièce fixée au robot, une pièce femelle commune à tous les objets, et un adaptateur intégré à l'objet dès sa modélisation. Un électroaimant aimanté hors tension garde l'objet en cas de coupure.</li><li><strong>Bibliothèque d'objets :</strong> un rangement sans électronique sur une base en profilés, placé grâce à une étude d'atteignabilité entre risque de collision et singularité.</li><li><strong>Porte-échantillons :</strong> 12 échantillons de 100 × 100 mm, démontables rapidement et d'une seule main.</li></ul></div>
+  <div class="figs"><figure><img src="../assets/img/atc-coupe-changeur.jpg" alt="Vue en coupe du changeur d'outil : électroaimant, plaque en fer et bouton de détection." loading="lazy"><figcaption>Vue en coupe du changeur d'outil : électroaimant, plaque en fer et bouton de détection.</figcaption></figure><figure><img src="../assets/img/atc-etude-statique.jpg" alt="Étude statique de la pince de la bibliothèque sous 5 kg." loading="lazy"><figcaption>Étude statique de la pince de la bibliothèque sous 5 kg.</figcaption></figure><figure><img src="../assets/img/atc-bibliotheque.jpg" alt="Bibliothèque en profilés avec deux objets en attente." loading="lazy"><figcaption>Bibliothèque en profilés avec deux objets en attente.</figcaption></figure></div>
+  <div class="prose"><h2>Résultat</h2><p>Changeur d'outil sécurisé, bibliothèque prototypée et porte-échantillons fonctionnel. Sous 5 kg, la pince de la bibliothèque reste 124 fois sous sa limite d'élasticité. Livrables : plans, modèles 3D, prototypes, manuel d'utilisation et vidéo, en version école et en version industrielle.</p>
+    <div class="skills"><span>Conception mécanique</span><span>Robotique collaborative</span><span>Prototypage rapide</span><span>Client industriel</span></div>
+  </div>
+  <nav class="next"><a href="pince.html">← Pince pour bras robotique spatial</a><a href="bipede.html">Jambes de robot bipède apprenant à marcher →</a></nav>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Maxime Bondil</span><span><a href="https://github.com/SiMaxBond">GitHub</a></span></div></footer>
+</body>
+</html>

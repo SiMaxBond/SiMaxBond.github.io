@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veille mondiale automatisée · Maxime Bondil</title>
+<meta name="description" content="Chaque nuit, un serveur auto-hébergé lit 117 sources du monde entier, les fait trier et résumer par une IA locale, et publie au matin un rapport et une appli mobile.">
+<meta property="og:title" content="Veille mondiale automatisée · Maxime Bondil">
+<meta property="og:description" content="Chaque nuit, un serveur auto-hébergé lit 117 sources du monde entier, les fait trier et résumer par une IA locale, et publie au matin un rapport et une appli mobile.">
+<meta property="og:image" content="https://simaxbond.github.io/assets/img/photo.png">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../index.html">Maxime Bondil<span>.</span></a>
+  <nav><a href="../index.html#projets">Projets</a><a href="../index.html#apropos">À propos</a><a href="../index.html#contact">Contact</a><span class="lang"><b>FR</b> / <a href="../en/projects/veille-mondiale.html" hreflang="en">EN</a></span></nav>
+</div></header>
+<main>
+<div class="wrap">
+  <a class="back" href="../index.html#projets">← Tous les projets</a>
+  <section class="phero">
+    <div>
+      <div class="eyebrow">Projet personnel</div>
+      <h1 style="font-size:clamp(2rem,4vw,3rem)">Veille mondiale automatisée</h1>
+      <p class="lead">Chaque nuit, un serveur auto-hébergé lit 117 sources du monde entier, les fait trier et résumer par une IA locale, et publie au matin un rapport et une appli mobile.</p>
+    </div>
+    <img src="../assets/img/veille-carte.jpg" alt="Veille mondiale automatisée">
+  </section>
+  <div class="prose">
+    <h2>Objectif</h2><p>Suivre l'actualité mondiale des dernières 24 heures : instabilité politique, conflits, secteurs économiques menacés, tourisme, catastrophes et santé. Les sources sont équilibrées entre 7 régions et vont au-delà des grands médias.</p><h2>Fonctionnement : 4 étapes chaque nuit</h2><ol><li><strong>Collecte (22h30) :</strong> flux RSS et GDELT, filtrage sur 24 h et dédoublonnage.</li><li><strong>Préfiltrage (22h50) :</strong> l'IA locale note la pertinence de chaque article, avec un quota par région.</li><li><strong>Résumés (02h30) :</strong> résumé en français, extraction du thème, des pays, des secteurs, de la gravité et de la tendance, puis regroupement en événements.</li><li><strong>Rapport (06h00) :</strong> un grand modèle de langage rédige la synthèse, publiée en Markdown et en JSON.</li></ol><p>PostgreSQL sert de machine à états : chaque article passe de « nouveau » à « retenu » ou « rejeté », puis à « résumé ». Les quotas garantissent que tout finit dans la nuit sur un PC de 8 Go de RAM, avec des services gratuits.</p></div>
+  <div class="figs"><figure><img src="../assets/img/veille-carte.jpg" alt="Onglet Carte : pays concernés, colorés selon la gravité." loading="lazy"><figcaption>Onglet Carte : pays concernés, colorés selon la gravité.</figcaption></figure><figure><img src="../assets/img/veille-aujourdhui.jpg" alt="Onglet Aujourd'hui : synthèse « En bref » et événements filtrables." loading="lazy"><figcaption>Onglet Aujourd'hui : synthèse « En bref » et événements filtrables.</figcaption></figure></div>
+  <div class="prose"><h2>L'application</h2><p>Une application web installable (PWA), sans framework et utilisable hors connexion, avec trois onglets : l'actualité du jour, une carte du monde et les tendances sur 7 jours. <a href="https://simaxbond.github.io/veille-nuit/app/">Ouvrir l'appli</a> · <a href="https://github.com/SiMaxBond/veille-nuit">voir le code</a>.</p>
+    <div class="skills"><span>Automatisation</span><span>Bases de données</span><span>IA locale</span><span>Auto-hébergement</span><span>Développement web</span></div>
+  </div>
+  <nav class="next"><a href="bipede.html">← Jambes de robot bipède apprenant à marcher</a><a href="pince.html">Pince pour bras robotique spatial →</a></nav>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Maxime Bondil</span><span><a href="https://github.com/SiMaxBond">GitHub</a></span></div></footer>
+</body>
+</html>
