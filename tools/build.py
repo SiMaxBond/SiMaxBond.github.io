@@ -129,7 +129,8 @@ def chart_vw_archi(lang):
     g += box(614, 32, 184, 58, t['groq'], t['groqs'], 'c4')
     g += box(614, 150, 184, 58, t['gh'], t['ghs'])
     g += box(614, 262, 184, 58, t['app'], t['apps'])
-    g += arr(186, 139, 210, 139) + arr(362, 124, 398, 70) + arr(362, 154, 398, 212) + arr(362, 116, 612, 66)
+    g += arr(186, 139, 210, 139) + arr(362, 124, 398, 70) + arr(362, 154, 398, 212)
+    g += '<path d="M287 110 V22 H600 V61 H612" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#vwah1)"/>'  # n8n -> Groq, routed above PostgreSQL
     g += arr(362, 146, 612, 178) + arr(706, 208, 706, 260)
     return _vw_fig(_vw_svg(W, H, t['lab'], g), t['cap'], wide=True)
 
