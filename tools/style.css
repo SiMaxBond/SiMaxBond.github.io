@@ -368,3 +368,16 @@ footer nav{display:flex;gap:18px}
   .js .rv{opacity:1;transform:none}
 }
 @media print{header.site,.toc,.progress,.next,body::after,.bg-grid,.marquee{display:none}.js .rv{opacity:1;transform:none}}
+
+/* expandable deep-dive */
+details.deep{margin:24px 0 32px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);box-shadow:var(--shadow);overflow:hidden}
+details.deep>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 20px;font-weight:600;color:var(--ink);font-size:16px}
+details.deep>summary::-webkit-details-marker{display:none}
+details.deep>summary::before{content:"+";flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-ink);font:500 16px/1 var(--mono);transition:transform .25s}
+details.deep[open]>summary::before{transform:rotate(45deg)}
+details.deep>summary:hover{background:var(--bg-2)}
+details.deep>:not(summary){margin-left:20px;margin-right:20px}
+details.deep>:not(summary):first-of-type{margin-top:4px}
+details.deep>:last-child{margin-bottom:20px}
+details.deep[open]>summary{border-bottom:1px solid var(--line);margin-bottom:16px}
+.prose h2+.tldr{padding-top:22px}.prose h2+.tldr::before{display:none}
