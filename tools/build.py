@@ -454,8 +454,7 @@ def card(p, lang, base, n):
         <div class="{cls}"><img src="{ROOT_IMG}{p['img']}" alt="{esc(c['title'])}" loading="lazy"><span class="num">{n + 1:02d}</span><span class="go" aria-hidden="true">→</span></div>
         <div class="body"><div class="tag">{c['tag']}</div>
           <h3>{c['title']}</h3>
-          <p>{c['card']}</p>
-          <div class="specs">{specs}</div></div>
+          <p>{c['card']}</p></div>
       </a>
 '''
 
