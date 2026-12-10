@@ -2,43 +2,49 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jambes de robot bipède apprenant à marcher · Maxime Bondil</title>
 <meta name="description" content="Des jambes d'humanoïde de 80 cm qui apprennent à marcher par apprentissage par renforcement, avec un degré de liberté de cheville que j'ai ajouté.">
+<meta name="theme-color" content="#e8e8e4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141517" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Jambes de robot bipède apprenant à marcher · Maxime Bondil">
 <meta property="og:description" content="Des jambes d'humanoïde de 80 cm qui apprennent à marcher par apprentissage par renforcement, avec un degré de liberté de cheville que j'ai ajouté.">
-<meta property="og:image" content="https://simaxbond.github.io/assets/img/photo.png">
+<meta property="og:image" content="https://simaxbond.github.io/assets/img/photo.jpg">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../assets/site.js" defer></script>
 </head>
 <body>
-<header class="site"><div class="wrap">
-  <a class="logo" href="../index.html">Maxime Bondil<span>.</span></a>
-  <nav><a href="../index.html#projets">Projets</a><a href="../index.html#apropos">À propos</a><a href="../index.html#contact">Contact</a><span class="lang"><b>FR</b> / <a href="../en/projects/bipede.html" hreflang="en">EN</a></span></nav>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site"><div class="bar">
+  <a class="logo" href="../index.html"><i>MB</i><span>Maxime Bondil</span></a>
+  <nav class="main" aria-label="Navigation"><a href="../index.html#projets">Projets</a><a class="opt" href="../index.html#apropos">À propos</a><a href="../index.html#contact">Contact</a><span class="lang"><b>FR</b><a href="../en/projects/bipede.html" hreflang="en" lang="en">EN</a></span></nav>
 </div></header>
-<main>
-<div class="wrap">
-  <a class="back" href="../index.html#projets">← Tous les projets</a>
-  <section class="phero">
-    <div>
-      <div class="eyebrow">Projet étudiant · Robotech, FabLab Sorbonne</div>
-      <h1 style="font-size:clamp(2rem,4vw,3rem)">Jambes de robot bipède apprenant à marcher</h1>
-      <p class="lead">Des jambes d'humanoïde de 80 cm qui apprennent à marcher par apprentissage par renforcement, avec un degré de liberté de cheville que j'ai ajouté.</p>
-    </div>
-    <img src="../assets/img/bipede-mujoco.jpg" alt="Jambes de robot bipède apprenant à marcher" style="background:#1d232a;padding:0">
+<main id="main">
+<div class="wrap" id="top">
+  <div class="crumbs"><a href="../index.html#projets">← Tous les projets</a></div>
+  <section class="phero rv">
+    <p class="eyebrow">Projet étudiant · Robotech, FabLab Sorbonne</p>
+    <h1>Jambes de robot bipède apprenant à marcher</h1>
+    <p class="lead">Des jambes d'humanoïde de 80 cm qui apprennent à marcher par apprentissage par renforcement, avec un degré de liberté de cheville que j'ai ajouté.</p>
   </section>
-  <div class="prose">
-    <h2>Contexte</h2><p>Le robot s'appuie sur le K-Bot, un humanoïde open source. L'équipe (Matthieu Vinet, Nicolas Durand et moi) l'a modifié et entraîne sa marche en simulation avant la construction physique, qui attend le financement de l'université. Plus de détails sur le <a href="https://bipede.matthieu-vinet.fr/">site du projet</a>.</p><h2>Mon rôle</h2><ul><li><strong>Ajout d'un degré de liberté au pied :</strong> conception du roulis de cheville, absent du K-Bot d'origine, pour tester si la démarche devient plus « humaine ».</li><li><strong>Expérimentation sous MuJoCo :</strong> entraînement et test des politiques de marche, sur 4096 environnements simulés en parallèle.</li></ul></div>
-  <div class="figs"><figure class="wide"><video src="../assets/img/bipede-mujoco.mp4" poster="../assets/img/bipede-mujoco.jpg" controls muted loop playsinline preload="metadata"></video><figcaption>Progression de la marche en simulation, du premier pas aux commandes moteur lissées.</figcaption></figure></div>
-  <div class="prose"><h2>Résultats en simulation</h2><p>Marche droite obtenue après 58 essais. Une politique unique permet d'avancer, de se déplacer latéralement et de faire demi-tour à la manette. Le robot résiste à une poussée de 60 N, pour un objectif de 80 N.</p>
-    <div class="skills"><span>Apprentissage par renforcement</span><span>Simulation physique</span><span>Conception mécanique</span><span>Travail en équipe</span></div>
+  <figure class="cover dark rv"><img src="../assets/img/bipede-mujoco.jpg" alt="Jambes de robot bipède apprenant à marcher"></figure>
+  <div class="facts rv"><div><span>Période</span><b>Sept. 2026 – janv. 2027</b></div><div><span>Équipe</span><b>M. Vinet, M. Bondil, N. Durand</b></div><div><span>Robot</span><b>80 cm · 17 kg · 12 moteurs</b></div><div><span>Outils</span><b>MuJoCo · PPO · CAO</b></div></div>
+  <div class="article">
+    <aside class="toc" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#contexte">Contexte</a></li><li><a href="#mon-role">Mon rôle</a></li><li><a href="#resultats-en-simulation">Résultats en simulation</a></li></ol></aside>
+    <article class="prose">
+      <h2 id="contexte">Contexte</h2><p>Le robot s'appuie sur le K-Bot, un humanoïde open source. L'équipe (Matthieu Vinet, Nicolas Durand et moi) l'a modifié et entraîne sa marche en simulation avant la construction physique, qui attend le financement de l'université. Plus de détails sur le <a href="https://bipede.matthieu-vinet.fr/">site du projet</a>.</p><h2 id="mon-role">Mon rôle</h2><ul><li><strong>Ajout d'un degré de liberté au pied :</strong> conception du roulis de cheville, absent du K-Bot d'origine, pour tester si la démarche devient plus « humaine ».</li><li><strong>Expérimentation sous MuJoCo :</strong> entraînement et test des politiques de marche, sur 4096 environnements simulés en parallèle.</li></ul><div class="figs"><figure class="wide"><video src="../assets/img/bipede-mujoco.mp4" poster="../assets/img/bipede-mujoco.jpg" controls muted loop playsinline preload="metadata"></video><figcaption>Progression de la marche en simulation, du premier pas aux commandes moteur lissées.</figcaption></figure></div><h2 id="resultats-en-simulation">Résultats en simulation</h2><p>Marche droite obtenue après 58 essais. Une politique unique permet d'avancer, de se déplacer latéralement et de faire demi-tour à la manette. Le robot résiste à une poussée de 60 N, pour un objectif de 80 N.</p>
+      <div class="tools"><p>Outils et compétences</p><div class="skills"><span>Apprentissage par renforcement</span><span>Simulation physique</span><span>Conception mécanique</span><span>Travail en équipe</span></div></div>
+    </article>
   </div>
-  <nav class="next"><a href="changeur-outil.html">← Changeur d'outil automatique pour UR5e</a><a href="veille-mondiale.html">Veille mondiale automatisée →</a></nav>
+  <nav class="next" aria-label="Projet précédent / Projet suivant"><a href="changeur-outil.html"><span>← Projet précédent</span><b>Changeur d'outil automatique pour UR5e</b></a><a href="veille-mondiale.html"><span>Projet suivant →</span><b>Veille mondiale automatisée</b></a></nav>
 </div>
 </main>
-<footer><div class="wrap"><span>© 2026 Maxime Bondil</span><span><a href="https://github.com/SiMaxBond">GitHub</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Maxime Bondil</span><nav><a href="https://github.com/SiMaxBond">GitHub</a><a href="mailto:maxime.bondil@etu.sorbonne-universite.fr">E-mail</a><a href="#top">Haut de page ↑</a></nav></div></footer>
 </body>
 </html>
