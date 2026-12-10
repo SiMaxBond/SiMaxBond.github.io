@@ -57,51 +57,96 @@ def DEEP(summary, inner):
 L1, XB0, YE0, XED = 74, 72, 70, 5.8
 
 def chart_principles(lang):
-    L = dict(fr=dict(a='A · Plan incliné (Slider2)', b='B · Bielle (Crank7)', p='piston', j='mors', r='bielle',
-                     lab="Les deux principes de transmission comparés",
-                     cap="Dans les deux cas, le piston monte au centre et les deux mors s'écartent ou se rapprochent en ligne droite. <b>A</b> : les mors glissent sur les flancs inclinés d'une pièce en forme de coin. <b>B</b> : chaque mors est tiré par une bielle articulée à ses deux bouts sur des roulements, sans aucune surface qui glisse."),
-             en=dict(a='A · Inclined plane (Slider2)', b='B · Connecting rod (Crank7)', p='piston', j='jaw', r='rod',
-                     lab="The two transmission principles compared",
-                     cap="In both cases the piston moves up the middle and both jaws open or close in a straight line. <b>A</b>: the jaws slide on the inclined sides of a wedge-shaped part. <b>B</b>: each jaw is pulled by a rod hinged at both ends on bearings, with no sliding surface at all."))[lang]
-    def ground(ox):
-        g = f'<line class="axis" x1="{ox+40}" x2="{ox+280}" y1="250" y2="250" stroke-width="2"/>'
-        for x in range(ox + 46, ox + 280, 14):
-            g += f'<line class="axis" x1="{x}" y1="250" x2="{x-8}" y2="260"/>'
+    L = dict(fr=dict(a='A · Plan incliné · Slider2', b='B · Bielle · Crank7', p='piston', j='mors', r='bielle', s1='pièce centrale', fr='bâti',
+                     ra='Piston 55 mm → ouverture 44 mm', rb='Piston 37 mm → ouverture 84 mm',
+                     rqa='rapport constant', rqb='rapport variable',
+                     lab="Animation des deux principes de transmission",
+                     cap="Le piston (en bleu) monte et descend, les mors (en orange) suivent. <b>A</b> : chaque mors glisse sur un flanc incliné de la pièce centrale ; il avance toujours à la même vitesse. <b>B</b> : chaque mors est tiré par une bielle (en vert) articulée sur roulements ; il file vite en début de course puis ralentit en fin de fermeture, là où la force est la plus grande."),
+             en=dict(a='A · Inclined plane · Slider2', b='B · Connecting rod · Crank7', p='piston', j='jaw', r='rod', s1='central part', fr='frame',
+                     ra='Piston 55 mm → 44 mm opening', rb='Piston 37 mm → 84 mm opening',
+                     rqa='constant ratio', rqb='changing ratio',
+                     lab="Animation of the two transmission principles",
+                     cap="The piston (blue) moves up and down, the jaws (orange) follow. <b>A</b>: each jaw slides on an inclined side of the central part; it always moves at the same speed. <b>B</b>: each jaw is pulled by a rod (green) hinged on bearings; it moves fast at first, then slows down as it closes, where the force is highest."))[lang]
+    T = 0.404026  # tan 22°
+    N = 48
+    ts = [i / N for i in range(N + 1)]
+    S = [(1 - _m.cos(2 * _m.pi * t)) / 2 for t in ts]          # 0 open -> 1 closed -> 0 open
+    kt = ';'.join(f'{t:.4f}' for t in ts)
+    def anim_tr(vals):
+        return (f'<animateTransform attributeName="transform" type="translate" dur="5s" repeatCount="indefinite" '
+                f'keyTimes="{kt}" values="{";".join(vals)}"/>')
+    def anim_at(attr, vals):
+        return f'<animate attributeName="{attr}" dur="5s" repeatCount="indefinite" keyTimes="{kt}" values="{";".join(f"{v:.1f}" for v in vals)}"/>'
+    GY = 340; BT = 280                                     # ground, top of the piston body
+    def frame(cx, rail_y):
+        g = f'<line class="axis" x1="{cx-140}" x2="{cx+140}" y1="{GY}" y2="{GY}" stroke-width="2"/>'
+        for x in range(cx - 134, cx + 140, 14):
+            g += f'<line class="axis" x1="{x}" y1="{GY}" x2="{x-8}" y2="{GY+9}"/>'
+        g += f'<rect class="soft" x="{cx-140}" y="{rail_y-3}" width="280" height="6" rx="3"/>'
         return g
-    # --- panel A : wedge
-    xf = lambda y: 160 - (y - 100) * 45 / 110
-    g = f'<text class="lbl" x="160" y="18" text-anchor="middle" font-weight="600">{L["a"]}</text>'
-    g += ground(0)
-    g += f'<line class="axis" x1="40" x2="280" y1="196" y2="196" stroke-dasharray="5 4"/>'
-    g += '<polygon class="c1" fill-opacity=".85" points="160,100 115,210 205,210"/>'
-    g += '<rect class="soft" x="150" y="210" width="20" height="40" rx="2"/>'
-    for s in (1, -1):
-        X = lambda x: 160 + s * (x - 160)
-        g += f'<polygon class="c2" fill-opacity=".85" points="{X(70)},140 {X(xf(140)):.1f},140 {X(xf(190)):.1f},190 {X(70)},190"/>'
-        g += f'<rect class="c2" fill-opacity=".85" x="{min(X(70), X(86))}" y="48" width="16" height="92" rx="2"/>'
-    g += _arrow(160, 248, 160, 214, 'ink')
-    g += _arrow(36, 165, 66, 165, 'ink', both=True) + _arrow(254, 165, 284, 165, 'ink', both=True)
-    g += f'<text class="lbl" x="178" y="240">{L["p"]}</text><text class="lbl" x="88" y="44" text-anchor="middle">{L["j"]}</text>'
-    g += '<text class="lbl" x="190" y="122" font-style="italic">θ = 22°</text>'
-    # --- panel B : connecting rod
-    ox = 330
-    h = f'<text class="lbl" x="{ox+160}" y="18" text-anchor="middle" font-weight="600">{L["b"]}</text>'
-    h += ground(ox)
-    h += f'<line class="axis" x1="{ox+40}" x2="{ox+280}" y1="128" y2="128" stroke-dasharray="5 4"/>'
-    h += f'<rect class="c1" fill-opacity=".85" x="{ox+125}" y="172" width="70" height="28" rx="3"/>'
-    h += f'<rect class="soft" x="{ox+150}" y="200" width="20" height="50" rx="2"/>'
-    for s in (1, -1):
-        X = lambda x: ox + 160 + s * (x - 160)
-        h += f'<line class="c3" x1="{X(140)}" y1="186" x2="{X(98)}" y2="112" stroke-width="7" stroke-linecap="round"/>'
-        h += f'<rect class="c2" fill-opacity=".85" x="{min(X(66), X(112))}" y="98" width="46" height="28" rx="3"/>'
-        h += f'<rect class="c2" fill-opacity=".85" x="{min(X(66), X(82))}" y="40" width="16" height="58" rx="2"/>'
-        for (x, y) in ((140, 186), (98, 112)):
-            h += f'<circle cx="{X(x)}" cy="{y}" r="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>'
-    h += _arrow(ox + 160, 245, ox + 160, 150, 'ink')
-    h += _arrow(ox + 36, 75, ox + 66, 75, 'ink', both=True) + _arrow(ox + 254, 75, ox + 284, 75, 'ink', both=True)
-    h += f'<text class="lbl" x="{ox+178}" y="240">{L["p"]}</text><text class="lbl" x="{ox+214}" y="162">{L["r"]}</text>'
-    h += f'<text class="lbl" x="{ox+120}" y="160" font-style="italic">θ</text>'
-    return _fig(_svg(640, 270, L['lab'], g + h), L['cap'], wide=True)
+    def body(cx):
+        return f'<rect class="soft" x="{cx-14}" y="{BT}" width="28" height="{GY-BT}" rx="3"/>'
+    # ---------------- panel A : Slider2
+    cx = 170; travel = 55; RAIL = 112
+    apex_c = 212; Hv = 112; b0, b1 = 160, 196; bar = 48
+    g = f'<text class="lbl" x="{cx}" y="20" text-anchor="middle" font-weight="600">{L["a"]}</text>'
+    g += frame(cx, RAIL)
+    xf = lambda y: (apex_c - y) * T                         # face position at height y, closed
+    for sg in (1, -1):
+        X = lambda x: cx + sg * x
+        jaw = (f'<polygon class="c2" points="{X(xf(b0)):.1f},{b0} {X(bar)},{b0} {X(bar)},{b1} {X(xf(b1)):.1f},{b1}"/>'
+               f'<rect class="c2" x="{min(X(bar), X(bar+12))}" y="52" width="12" height="{b1-52}" rx="2"/>'
+               f'<rect class="c2" x="{min(X(4), X(bar+12))}" y="52" width="{bar+8}" height="12" rx="2"/>'
+               f'<rect fill="var(--ink)" opacity=".55" x="{min(X(bar-4), X(bar+16))}" y="{RAIL-6}" width="20" height="12" rx="2"/>')
+        for yy in range(b0 + 6, b1 - 2, 8):
+            jaw += f'<circle cx="{X(xf(yy)+3):.1f}" cy="{yy}" r="2.2" fill="var(--surface)"/>'
+        g += f'<g>{jaw}{anim_tr([f"{sg*(1-s)*travel*T:.1f} 0" for s in S])}</g>'
+    s1 = (f'<polygon class="c1" points="{cx},{apex_c} {cx-Hv*T:.1f},{apex_c-Hv} {cx+Hv*T:.1f},{apex_c-Hv}"/>'
+          f'<rect class="c1" x="{cx-5}" y="{apex_c-2}" width="10" height="{GY-4-travel-apex_c+2}" rx="2"/>'
+          f'<line x1="{cx}" y1="{apex_c-4}" x2="{cx}" y2="{apex_c-50}" stroke="var(--surface)" stroke-width="1.5" stroke-dasharray="3 3"/>'
+          f'<path d="M{cx},{apex_c-40} A40,40 0 0 1 {cx+40*_m.sin(_m.radians(22)):.1f},{apex_c-40*_m.cos(_m.radians(22)):.1f}" fill="none" stroke="var(--surface)" stroke-width="1.5"/>'
+          f'<text x="{cx+4}" y="{apex_c-54}" fill="var(--surface)" font-size="12" font-style="italic">θ = 22°</text>')
+    g += f'<g>{s1}{anim_tr([f"0 {(1-s)*travel:.1f}" for s in S])}</g>'
+    g += body(cx)
+    g += f'<text class="lbl" x="{cx+24}" y="{GY-16}">{L["p"]}</text>'
+    g += f'<text class="lbl" x="{cx+bar+42}" y="84">{L["j"]}</text>'
+    # ---------------- panel B : Crank7
+    cx = 510; RAIL = 130; l = 74; bx = 72; yE = 130
+    gap = lambda s: 70 - 37 * s                    # vertical distance S1 -> E (mm = px)
+    Ex = lambda s: bx - _m.sqrt(l ** 2 - gap(s) ** 2)
+    yS1c = yE + gap(1)
+    h = f'<text class="lbl" x="{cx}" y="20" text-anchor="middle" font-weight="600">{L["b"]}</text>'
+    h += frame(cx, RAIL)
+    for sg in (1, -1):
+        ys_b = [yE + gap(s) for s in S]; xs_e = [cx + sg * Ex(s) for s in S]
+        h += (f'<line class="c3" x1="{cx+sg*bx}" y1="{ys_b[0]:.1f}" x2="{xs_e[0]:.1f}" y2="{yE}" stroke-width="8" stroke-linecap="round">'
+              + anim_at('y1', ys_b) + anim_at('x2', xs_e) + '</line>')
+    s1 = (f'<rect class="c1" x="{cx-bx-12}" y="{yS1c-10}" width="{2*bx+24}" height="20" rx="5"/>'
+          f'<rect class="c1" x="{cx-5}" y="{yS1c}" width="10" height="{GY-4-37-yS1c}" rx="2"/>')
+    for sg in (1, -1):
+        s1 += f'<circle cx="{cx+sg*bx}" cy="{yS1c}" r="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>'
+    h += f'<g>{s1}{anim_tr([f"0 {gap(s)-gap(1):.1f}" for s in S])}</g>'
+    e1 = Ex(1); dE = 5.8
+    for sg in (1, -1):
+        X = lambda x: cx + sg * x
+        jaw = (f'<rect class="c2" x="{min(X(e1-dE), X(e1+30))}" y="{yE-11}" width="{30+dE:.1f}" height="22" rx="3"/>'
+               f'<rect class="c2" x="{min(X(e1-dE), X(e1-dE+12))}" y="52" width="12" height="{yE-11-52}" rx="2"/>'
+               f'<circle cx="{X(e1):.1f}" cy="{yE}" r="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>')
+        h += f'<g>{jaw}{anim_tr([f"{sg*(Ex(s)-e1):.1f} 0" for s in S])}</g>'
+    h += body(cx)
+    h += f'<text class="lbl" x="{cx+24}" y="{GY-16}">{L["p"]}</text>'
+    h += f'<text class="lbl" x="{cx+92}" y="{yE+30}">{L["r"]}</text>'
+    h += f'<text class="lbl" x="{cx+66}" y="84">{L["j"]}</text>'
+    # ---------------- readouts + legend
+    r = ''
+    for x, a, b in ((170, L['ra'], L['rqa']), (510, L['rb'], L['rqb'])):
+        r += f'<text class="lbl" x="{x}" y="{GY+32}" text-anchor="middle">{a}</text><text class="lbl muted" x="{x}" y="{GY+50}" text-anchor="middle">{b}</text>'
+    leg = [('soft', L['fr']), ('c1', L['s1'] + ' + ' + L['p']), ('c2', L['j']), ('c3', L['r'])]
+    x = 120
+    for cls, txt in leg:
+        r += f'<rect class="{cls}" x="{x}" y="{GY+66}" width="12" height="12" rx="3"/><text class="lbl" x="{x+18}" y="{GY+76}">{txt}</text>'
+        x += 30 + len(txt) * 7.4
+    return _fig(_svg(680, GY + 86, L['lab'], g + h + r), L['cap'], wide=True)
 
 def chart_stroke(lang):
     L = dict(fr=dict(x="Déplacement du piston depuis la position fermée (mm)", y="Ouverture entre les mors (mm)",
