@@ -469,7 +469,7 @@ def home(lang):
     now = ''.join(f'<li>{x}</li>' for x in t['now_items'])
     courses = ''.join(f'<li><em>{k + 1:02d}</em><b>{a}</b><span>{b}</span></li>' for k, (a, b) in enumerate(t['courses']))
     skills = ''.join(f'<span>{s}</span>' for s in SKILLS[lang])
-    loop = ''.join(f'<span>{s}</span>' for s in SKILLS[lang])
+    loop = ''.join(f'<span>{s}</span>' for s in SKILLS[lang] if s not in ('Onshape', 'Isaac Sim'))
     cv = f'{root}assets/cv/Maxime_Bondil_CV.pdf'
     return head(lang, t['title'], t['desc'], root, '') + header(lang, root, other) + f'''<main id="main">
 <div class="wrap" id="top">

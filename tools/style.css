@@ -533,3 +533,16 @@ details.deep[open]>summary{border-bottom:0;margin-bottom:4px}
   .card.feature .vis{width:100%}
 }
 @media (max-width:900px){.card.feature .body{padding-top:20px}}
+
+/* v3.1 — smaller portrait, dark header, vertical-tick marquee separators */
+.hero .portrait{max-width:320px;width:100%;justify-self:end;align-self:center;min-height:0;aspect-ratio:4/5}
+.marquee .track span::after{content:"";width:1px;height:.9em;background:var(--line-2);opacity:1;font-size:inherit}
+header.site{background:#16181b;border-bottom:0;color:#ececea}
+header.site .logo{color:#ececea}
+header.site nav.main a{color:rgba(236,236,234,.68)}
+header.site nav.main a:hover{color:#fff}
+header.site .lang a{color:rgba(236,236,234,.6)}
+header.site .lang a:hover{color:#fff}
+header.site .lang b{color:#fff}
+body::before{background:#16181b}
+@media (max-width:900px){.hero .portrait{justify-self:start;max-width:260px}}
