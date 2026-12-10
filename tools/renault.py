@@ -70,21 +70,21 @@ def chart_atc_stack(lang):
 def chart_atc_tol(lang):
     L = dict(fr=dict(a="Erreur de position de la bibliothèque", b="Erreur de position du robot", c="Capture du chanfrein",
                      e="Erreur possible", m="Marge", lab="Erreur de positionnement comparée à la capture du chanfrein",
-                     cap="Les deux erreurs de position s'additionnent dans le pire cas (6 mm). Le chanfrein de 12 mm recentre la pièce tant que l'écart reste dans sa zone de capture : la marge est donc d'un facteur 2, sans aucun capteur ni correction."),
+                     cap="Les deux erreurs de position s'additionnent dans le pire cas (6 mm). Le chanfrein de 8 mm recentre la pièce tant que l'écart reste dans sa zone de capture : il reste 2 mm de marge, sans aucun capteur ni correction."),
              en=dict(a="Library position error", b="Robot position error", c="Chamfer capture range",
                      e="Possible error", m="Margin", lab="Positioning error compared with the chamfer capture range",
-                     cap="Both position errors add up in the worst case (6 mm). The 12 mm chamfer re-centres the part as long as the offset stays within its capture range: a margin of 2, with no sensor and no correction."))[lang]
+                     cap="Both position errors add up in the worst case (6 mm). The 8 mm chamfer re-centres the part as long as the offset stays within its capture range: 2 mm of margin remain, with no sensor and no correction."))[lang]
     W, H, x0, x1 = 640, 170, 160, 610
-    X = lambda v: x0 + v / 13 * (x1 - x0)
+    X = lambda v: x0 + v / 10 * (x1 - x0)
     g = ''
-    for v in range(0, 13, 2):
+    for v in range(0, 11, 2):
         g += f'<line class="grid" x1="{X(v):.1f}" x2="{X(v):.1f}" y1="20" y2="130"/><text class="lbl" x="{X(v):.1f}" y="148" text-anchor="middle">{v} mm</text>'
     g += f'<text class="lbl" x="{x0-10}" y="52" text-anchor="end">{L["e"]}</text>'
     g += f'<rect class="c2" x="{X(0)}" y="34" width="{X(3)-X(0):.1f}" height="30" rx="3"/><rect class="c4" x="{X(3):.1f}" y="34" width="{X(6)-X(3):.1f}" height="30" rx="3"/>'
     g += f'<text class="lbl" x="{X(0):.1f}" y="26" font-size="12">{"Bibliothèque 3 mm + robot 3 mm = 6 mm" if lang=="fr" else "Library 3 mm + robot 3 mm = 6 mm"}</text>'
     g += f'<text class="lbl" x="{x0-10}" y="102" text-anchor="end">{L["c"]}</text>'
-    g += f'<rect class="c1" x="{X(0)}" y="84" width="{X(12)-X(0):.1f}" height="30" rx="3"/>'
-    g += f'<text class="lbl" x="{X(12)+6:.1f}" y="104">12</text>'
+    g += f'<rect class="c1" x="{X(0)}" y="84" width="{X(8)-X(0):.1f}" height="30" rx="3"/>'
+    g += f'<text class="lbl" x="{X(8)+6:.1f}" y="104">8 mm</text>'
     return _atc_fig(_atc_svg(W, H, L['lab'], g), L['cap'])
 
 # ---- Renault : distance robot / bibliothèque
@@ -161,7 +161,7 @@ RENAULT = dict(slug='changeur-outil', img='atc-cellule-ur5e.jpg', fit='contain',
          ("Concevoir le changeur d'outil", """<p class="kicker">Étape 3</p><p>Côté robot, la pièce R contient deux éléments :</p>
 <ul><li><strong>Un électroaimant « aimanté hors tension »</strong> (120 N de force de maintien). Il tient la plaque en fer de la pièce L <em>sans</em> courant, et ne la lâche que lorsqu'on l'alimente. En cas de coupure électrique, l'objet reste donc accroché au lieu de tomber : c'est une sécurité positive.</li><li><strong>Un bouton de détection</strong>, enfoncé seulement quand L est bien plaquée contre R. Le programme du robot vérifie ce signal avant de bouger.</li></ul>
 <p><strong>Le vrai problème : l'imprécision.</strong> La position de la bibliothèque sur la table est connue à environ 3 mm près, et celle du robot s'y ajoute : dans le pire cas, R arrive jusqu'à 6 mm à côté de L, et avec 12° d'erreur en rotation. Ajouter des capteurs pour corriger cet écart aurait rendu le système lourd et fragile.</p>
-<p>Nous avons préféré une solution géométrique : <strong>des chanfreins de 12 mm</strong> en entrée de L. Quand R descend, les pentes glissent l'une sur l'autre et recentrent la pièce d'elles-mêmes, comme un entonnoir. Un second jeu de chanfreins corrige la rotation.</p>""" + chart_atc_tol('fr')),
+<p>Nous avons préféré une solution géométrique : <strong>des chanfreins de 8 mm</strong> en entrée de L. Quand R descend, les pentes glissent l'une sur l'autre et recentrent la pièce d'elles-mêmes, comme un entonnoir. Un second jeu de chanfreins corrige la rotation.</p>""" + chart_atc_tol('fr')),
          ('FIGS', [('atc-coupe-changeur.jpg',"Coupe du changeur d'outil : électroaimant (haut), plaque en fer (bas) et bouton de détection.")]),
          ("Concevoir la bibliothèque", """<p class="kicker">Étape 4</p><p>La bibliothèque range les objets qui ne sont pas dans la main du robot. Le cahier des charges était strict :</p>
 <ul><li>aucune électronique ;</li><li>la pièce L reste tenue même si l'on déplace la table ;</li><li>une seule position possible pour L, pour que l'opérateur ne puisse pas se tromper ;</li><li>une tolérance de 6 mm en position et en orientation ;</li><li>une base facile à transporter et à reconfigurer, qui laisse la place aux objets suspendus en dessous.</li></ul>
@@ -198,7 +198,7 @@ RENAULT = dict(slug='changeur-outil', img='atc-cellule-ur5e.jpg', fit='contain',
          ("Designing the tool changer", """<p class="kicker">Step 3</p><p>On the robot side, part R holds two elements:</p>
 <ul><li><strong>A “power-off holding” electromagnet</strong> (120 N holding force). It holds the iron plate of part L <em>without</em> current, and only releases it when powered. In a power cut, the object stays attached instead of falling: a fail-safe design.</li><li><strong>A detection button</strong>, pressed only when L sits flat against R. The robot program checks this signal before moving.</li></ul>
 <p><strong>The real problem: inaccuracy.</strong> The library's position on the table is known to about 3 mm, and the robot's error adds up: in the worst case, R arrives up to 6 mm off L, with 12° of rotation error. Adding sensors to correct this would have made the system heavy and fragile.</p>
-<p>We chose a geometric solution instead: <strong>12 mm chamfers</strong> at the entrance of L. As R comes down, the slopes slide on each other and re-centre the part by themselves, like a funnel. A second set of chamfers corrects rotation.</p>""" + chart_atc_tol('en')),
+<p>We chose a geometric solution instead: <strong>8 mm chamfers</strong> at the entrance of L. As R comes down, the slopes slide on each other and re-centre the part by themselves, like a funnel. A second set of chamfers corrects rotation.</p>""" + chart_atc_tol('en')),
          ('FIGS', [('atc-coupe-changeur.jpg','Cross-section of the tool changer: electromagnet (top), iron plate (bottom) and detection button.')]),
          ("Designing the library", """<p class="kicker">Step 4</p><p>The library stores the objects that are not in the robot's hand. The requirements were strict:</p>
 <ul><li>no electronics;</li><li>part L stays held even if the table is moved;</li><li>only one possible position for L, so the operator can't get it wrong;</li><li>6 mm tolerance in position and orientation;</li><li>a base that is easy to carry and reconfigure, leaving room for objects hanging below.</li></ul>
