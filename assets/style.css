@@ -256,7 +256,7 @@ ol.steps>li>p:last-child{margin-bottom:0}
 
 /* charts (inline SVG) */
 figure.chart{margin:32px 0 40px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,2.6vw,30px);box-shadow:var(--shadow);color:var(--ink-2);min-width:0}
-@media (min-width:1180px){.prose figure.chart.wide{width:calc(100% + 160px)}}
+@media (min-width:1360px){.prose figure.chart.wide{width:calc(100% + 160px)}}
 figure.chart svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--mono);font-size:12px}
 figure.chart figcaption{font-size:14px;color:var(--muted);margin-top:16px;line-height:1.55}
 figure.chart figcaption b,figure.chart figcaption strong{color:var(--ink);font-weight:600}
@@ -381,3 +381,9 @@ details.deep>:not(summary):first-of-type{margin-top:4px}
 details.deep>:last-child{margin-bottom:20px}
 details.deep[open]>summary{border-bottom:1px solid var(--line);margin-bottom:16px}
 .prose h2+.tldr{padding-top:22px}.prose h2+.tldr::before{display:none}
+/* wide diagrams stay legible on phones: scroll sideways instead of shrinking */
+@media (max-width:640px){
+  figure.chart.wide{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  figure.chart.wide svg{min-width:620px}
+  figure.chart.wide figcaption{position:sticky;left:0;max-width:calc(100vw - 80px)}
+}
