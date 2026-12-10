@@ -471,7 +471,7 @@ def home(lang):
     skills = ''.join(f'<span>{s}</span>' for s in SKILLS[lang])
     loop = ''.join(f'<span>{s}</span>' for s in SKILLS[lang])
     cv = f'{root}assets/cv/Maxime_Bondil_CV.pdf'
-    return head(lang, t['title'], t['desc'], root, '<div class="bg-grid" aria-hidden="true"></div>\n') + header(lang, root, other) + f'''<main id="main">
+    return head(lang, t['title'], t['desc'], root, '') + header(lang, root, other) + f'''<main id="main">
 <div class="wrap" id="top">
   <section class="hero" id="accueil">
     <div class="tile intro rv">
@@ -553,7 +553,7 @@ def project(p, lang, i):
     prev_p = P[i - 1]; next_p = P[(i + 1) % len(P)]
     cover_cls = 'cover' + (' dark' if p.get('dark') else '')
     homeidx = '../index.html'
-    return head(lang, f"{c['title']} · Maxime Bondil", c['lead'], root, '<div class="progress" aria-hidden="true"></div>\n<div class="bg-grid" aria-hidden="true"></div>\n') + header(lang, root, other) + f'''<main id="main">
+    return head(lang, f"{c['title']} · Maxime Bondil", c['lead'], root, '<div class="progress" aria-hidden="true"></div>\n') + header(lang, root, other) + f'''<main id="main">
 <div class="wrap" id="top">
   <div class="crumbs"><a href="{homeidx}#projets">{t['back']}</a></div>
   <section class="phero rv">
