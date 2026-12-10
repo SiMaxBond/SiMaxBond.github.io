@@ -475,7 +475,6 @@ def home(lang):
 <div class="wrap" id="top">
   <section class="hero" id="accueil">
     <div class="tile intro rv">
-      <div class="avail"><span class="pulse" aria-hidden="true"></span>{u['avail']}</div>
       <div>
         <p class="eyebrow">{t['eyebrow']}</p>
         <h1>Maxime <em>Bondil</em></h1>
@@ -484,7 +483,7 @@ def home(lang):
       </div>
     </div>
     <figure class="tile portrait rv" style="--d:.08s"><img src="{root}assets/img/photo.jpg" alt="{t['photo_alt']}" width="640" height="900"><figcaption><span>{u['place']}</span><span>2025 → 2028</span></figcaption></figure>
-    <div class="tile now rv" style="--d:.16s"><h2><span class="pulse" aria-hidden="true"></span>{t['now']}</h2><ul>{now}</ul></div>
+    <div class="tile now rv" style="--d:.16s"><h2>{t['now']}</h2><ul>{now}</ul></div>
   </section>
 </div>
 <div class="marquee" aria-hidden="true"><div class="track">{loop}{loop}</div></div>
