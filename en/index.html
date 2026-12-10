@@ -2,87 +2,104 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Maxime Bondil · Robotics engineering</title>
 <meta name="description" content="Portfolio of Maxime Bondil, robotics engineering student at Polytech Sorbonne: mechanical design, reinforcement learning, computer vision and automation.">
+<meta name="theme-color" content="#e8e8e4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141517" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Maxime Bondil · Robotics engineering">
 <meta property="og:description" content="Portfolio of Maxime Bondil, robotics engineering student at Polytech Sorbonne: mechanical design, reinforcement learning, computer vision and automation.">
-<meta property="og:image" content="https://simaxbond.github.io/assets/img/photo.png">
+<meta property="og:image" content="https://simaxbond.github.io/assets/img/photo.jpg">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../assets/site.js" defer></script>
 </head>
 <body>
-<header class="site"><div class="wrap">
-  <a class="logo" href="../en/index.html">Maxime Bondil<span>.</span></a>
-  <nav><a href="../en/index.html#projets">Projects</a><a href="../en/index.html#apropos">About</a><a href="../en/index.html#contact">Contact</a><span class="lang"><a href="../index.html" hreflang="fr">FR</a> / <b>EN</b></span></nav>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg-grid" aria-hidden="true"></div>
+<header class="site"><div class="bar">
+  <a class="logo" href="../en/index.html"><i>MB</i><span>Maxime Bondil</span></a>
+  <nav class="main" aria-label="Navigation"><a href="../en/index.html#projets">Projects</a><a class="opt" href="../en/index.html#apropos">About</a><a href="../en/index.html#contact">Contact</a><span class="lang"><a href="../index.html" hreflang="fr" lang="fr">FR</a><b>EN</b></span></nav>
 </div></header>
-<main>
-<div class="wrap">
+<main id="main">
+<div class="wrap" id="top">
   <section class="hero" id="accueil">
-    <div class="id">
-      <img class="photo" src="../assets/img/photo.png" alt="Portrait of Maxime Bondil" width="267" height="337">
+    <div class="tile intro rv">
+      <div class="avail"><span class="pulse" aria-hidden="true"></span>Open to internships · 2027</div>
       <div>
-        <div class="eyebrow">Robotics engineering student · Polytech Sorbonne</div>
-        <h1>Maxime Bondil</h1>
+        <p class="eyebrow">Robotics engineering student · Polytech Sorbonne</p>
+        <h1>Maxime <em>Bondil</em></h1>
         <p class="lead">I'm looking for a <strong>6-month internship</strong> starting <strong>mid-February 2027</strong>.</p>
-        <div class="cta"><a class="btn primary" href="../assets/cv/Maxime_Bondil_CV.pdf">Download my CV</a></div>
+        <div class="cta"><a class="btn primary" href="../assets/cv/Maxime_Bondil_CV.pdf">Download my CV <span class="arr">↓</span></a><a class="btn" href="#projets">Projects <span class="arr">→</span></a></div>
       </div>
     </div>
+    <figure class="tile portrait rv" style="--d:.08s"><img src="../assets/img/photo.jpg" alt="Portrait of Maxime Bondil" width="640" height="900"><figcaption><span>Paris · Polytech Sorbonne</span><span>2025 → 2028</span></figcaption></figure>
+    <div class="tile now rv" style="--d:.16s"><h2><span class="pulse" aria-hidden="true"></span>In progress</h2><ul><li>I'm working on a TurtleBot 4 with ROS 2, for mapping and exploration.</li><li>The biped robot is waiting for university funding to be built.</li></ul></div>
   </section>
-
-  <section id="projets">
-    <div class="sechead"><h2>Projects</h2><p>4 main projects · 2025 to 2027</p></div>
-    <div class="now"><span>In progress</span><ul><li>I'm working on a TurtleBot 4 with ROS 2, for mapping and exploration.</li><li>The biped robot is waiting for university funding to be built.</li></ul></div>
+</div>
+<div class="marquee" aria-hidden="true"><div class="track"><span>SolidWorks</span><span>Onshape</span><span>Finite elements</span><span>MuJoCo</span><span>Isaac Sim</span><span>ROS 2</span><span>Python</span><span>C++</span><span>C</span><span>OpenCV</span><span>Matlab / Simulink</span><span>Arduino · ESP32</span><span>SolidWorks</span><span>Onshape</span><span>Finite elements</span><span>MuJoCo</span><span>Isaac Sim</span><span>ROS 2</span><span>Python</span><span>C++</span><span>C</span><span>OpenCV</span><span>Matlab / Simulink</span><span>Arduino · ESP32</span></div></div>
+<div class="wrap">
+  <section class="block" id="projets">
+    <div class="sechead rv"><div><p class="eyebrow">Selected work</p><h2>Projects</h2></div><p>4 main projects · 2025 to 2027</p></div>
     <div class="grid">
-      <a class="card" href="projects/pince.html">
-        <div class="vis"><img src="../assets/img/pince-vue-3d.jpg" alt="Gripper for a space robotic arm" loading="lazy"></div>
+      <a class="card feature rv" style="--d:0.00s" href="projects/pince.html">
+        <div class="vis"><img src="../assets/img/pince-vue-3d.jpg" alt="Gripper for a space robotic arm" loading="lazy"><span class="num">01</span><span class="go" aria-hidden="true">→</span></div>
         <div class="body"><div class="tag">Internship · Fluid Wire Robotics, Pisa</div>
           <h3>Gripper for a space robotic arm</h3>
-          <p>Two architectures compared for a light, low-friction gripper, validated by finite element analysis.</p></div>
+          <p>Two architectures compared for a light, low-friction gripper, validated by finite element analysis.</p>
+          <div class="specs"><span><i>Force</i>2000 N</span><span><i>Mass</i>900 g</span><span><i>Length</i>16 wks</span></div></div>
       </a>
-      <a class="card" href="projects/changeur-outil.html">
-        <div class="vis"><img src="../assets/img/atc-cellule-ur5e.jpg" alt="Automatic tool changer for a UR5e" loading="lazy"></div>
+      <a class="card rv" style="--d:0.08s" href="projects/changeur-outil.html">
+        <div class="vis"><img src="../assets/img/atc-cellule-ur5e.jpg" alt="Automatic tool changer for a UR5e" loading="lazy"><span class="num">02</span><span class="go" aria-hidden="true">→</span></div>
         <div class="body"><div class="tag">Industrial project · Renault</div>
           <h3>Automatic tool changer for a UR5e</h3>
-          <p>A collaborative arm that picks up and swaps its own objects: tool changer, object library and sample holder.</p></div>
+          <p>A collaborative arm that picks up and swaps its own objects: tool changer, object library and sample holder.</p>
+          <div class="specs"><span><i>Samples</i>12</span><span><i>Tolerance</i>6 mm · 12°</span><span><i>Team</i>4</span></div></div>
       </a>
-      <a class="card" href="projects/bipede.html">
-        <div class="vis" style="background:#1d232a"><img src="../assets/img/bipede-mujoco.jpg" alt="Biped robot legs that learn to walk" loading="lazy" style="object-fit:cover;padding:0"></div>
+      <a class="card rv" style="--d:0.00s" href="projects/bipede.html">
+        <div class="vis dark cover"><img src="../assets/img/bipede-mujoco.jpg" alt="Biped robot legs that learn to walk" loading="lazy"><span class="num">03</span><span class="go" aria-hidden="true">→</span></div>
         <div class="body"><div class="tag">Student project · Robotech, FabLab Sorbonne</div>
           <h3>Biped robot legs that learn to walk</h3>
-          <p>Reinforcement learning in MuJoCo and an ankle roll joint added to the K-Bot.</p></div>
+          <p>Reinforcement learning in MuJoCo and an ankle roll joint added to the K-Bot.</p>
+          <div class="specs"><span><i>Height</i>80 cm</span><span><i>Motors</i>12</span><span><i>Push</i>60 N</span></div></div>
       </a>
-      <a class="card" href="projects/veille-mondiale.html">
-        <div class="vis"><img src="../assets/img/veille-carte.jpg" alt="Automated world news monitor" loading="lazy" style="object-fit:cover;padding:0"></div>
+      <a class="card rv" style="--d:0.08s" href="projects/veille-mondiale.html">
+        <div class="vis cover"><img src="../assets/img/veille-carte.jpg" alt="Automated world news monitor" loading="lazy"><span class="num">04</span><span class="go" aria-hidden="true">→</span></div>
         <div class="body"><div class="tag">Personal project</div>
           <h3>Automated world news monitor</h3>
-          <p>A home server reads 117 sources every night, a local AI sorts and summarises, an app publishes the report.</p></div>
+          <p>A home server reads 117 sources every night, a local AI sorts and summarises, an app publishes the report.</p>
+          <div class="specs"><span><i>Sources</i>117</span><span><i>Regions</i>7</span><span><i>Steps</i>4 / night</span></div></div>
       </a>
     </div>
-    <div class="course">
-      <div class="sechead"><h2>Coursework</h2><p>Polytech Sorbonne</p></div>
-      <ul><li><b>Traffic analysis with computer vision: lane detection, vehicle tracking and counting</b><span>C++ · OpenCV</span></li><li><b>Remote-controlled car: modelling and programming</b><span>C++ · Arduino</span></li><li><b>Chess game and mini-shell</b><span>C++</span></li></ul>
+    <div class="course rv">
+      <h3>Coursework · Polytech Sorbonne</h3>
+      <ul><li><em>01</em><b>Traffic analysis with computer vision: lane detection, vehicle tracking and counting</b><span>C++ · OpenCV</span></li><li><em>02</em><b>Remote-controlled car: modelling and programming</b><span>C++ · Arduino</span></li><li><em>03</em><b>Chess game and mini-shell</b><span>C++</span></li></ul>
     </div>
   </section>
 
-  <section class="about" id="apropos">
-    <div>
-      <div class="sechead"><h2>About</h2></div>
+  <section class="block about" id="apropos">
+    <div class="tile rv">
+      <p class="eyebrow">Profile</p>
+      <h2>About</h2>
       <p>Robotics engineering student at Polytech Sorbonne since 2025. I'm the logistics manager of Robotech, Sorbonne University's robotics club. Outside robotics, I enjoy carpentry, judo, climbing and cycling.</p>
       <div class="skills"><span>SolidWorks</span><span>Onshape</span><span>Finite elements</span><span>MuJoCo</span><span>Isaac Sim</span><span>ROS 2</span><span>Python</span><span>C++</span><span>C</span><span>OpenCV</span><span>Matlab / Simulink</span><span>Arduino · ESP32</span></div>
     </div>
-    <div class="contact" id="contact">
-      <h2>Contact</h2>
-      <p>For an internship or a question about a project:</p>
-      <code><a href="mailto:maxime.bondil@etu.sorbonne-universite.fr" style="text-decoration:none">maxime.bondil@etu.sorbonne-universite.fr</a></code>
-      <div class="cta" style="margin-top:8px"><a class="btn" href="../assets/cv/Maxime_Bondil_CV.pdf">CV (PDF)</a><a class="btn" href="https://github.com/SiMaxBond">GitHub</a></div>
+    <div class="tile contact rv" id="contact" style="--d:.08s">
+      <div>
+        <p class="eyebrow">Get in touch</p>
+        <h2>Contact</h2>
+        <p>For an internship or a question about a project:</p>
+        <a class="mail" href="mailto:maxime.bondil@etu.sorbonne-universite.fr">maxime.bondil@etu.sorbonne-universite.fr</a>
+      </div>
+      <div class="cta" style="margin-top:0"><a class="btn primary" href="mailto:maxime.bondil@etu.sorbonne-universite.fr">Send an email <span class="arr">→</span></a><a class="btn" href="../assets/cv/Maxime_Bondil_CV.pdf">CV (PDF)</a><a class="btn" href="https://github.com/SiMaxBond">GitHub</a></div>
     </div>
   </section>
 </div>
 </main>
-<footer><div class="wrap"><span>© 2026 Maxime Bondil</span><span><a href="https://github.com/SiMaxBond">GitHub</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Maxime Bondil</span><nav><a href="https://github.com/SiMaxBond">GitHub</a><a href="mailto:maxime.bondil@etu.sorbonne-universite.fr">E-mail</a><a href="#top">Back to top ↑</a></nav></div></footer>
 </body>
 </html>

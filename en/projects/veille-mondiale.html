@@ -2,43 +2,50 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Automated world news monitor · Maxime Bondil</title>
 <meta name="description" content="Every night, a self-hosted server reads 117 sources from around the world, has a local AI sort and summarise them, and publishes a report and a mobile app by morning.">
+<meta name="theme-color" content="#e8e8e4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141517" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Automated world news monitor · Maxime Bondil">
 <meta property="og:description" content="Every night, a self-hosted server reads 117 sources from around the world, has a local AI sort and summarise them, and publishes a report and a mobile app by morning.">
-<meta property="og:image" content="https://simaxbond.github.io/assets/img/photo.png">
+<meta property="og:image" content="https://simaxbond.github.io/assets/img/photo.jpg">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../../assets/site.js" defer></script>
 </head>
 <body>
-<header class="site"><div class="wrap">
-  <a class="logo" href="../../en/index.html">Maxime Bondil<span>.</span></a>
-  <nav><a href="../../en/index.html#projets">Projects</a><a href="../../en/index.html#apropos">About</a><a href="../../en/index.html#contact">Contact</a><span class="lang"><a href="../../projets/veille-mondiale.html" hreflang="fr">FR</a> / <b>EN</b></span></nav>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<header class="site"><div class="bar">
+  <a class="logo" href="../../en/index.html"><i>MB</i><span>Maxime Bondil</span></a>
+  <nav class="main" aria-label="Navigation"><a href="../../en/index.html#projets">Projects</a><a class="opt" href="../../en/index.html#apropos">About</a><a href="../../en/index.html#contact">Contact</a><span class="lang"><a href="../../projets/veille-mondiale.html" hreflang="fr" lang="fr">FR</a><b>EN</b></span></nav>
 </div></header>
-<main>
-<div class="wrap">
-  <a class="back" href="../index.html#projets">← All projects</a>
-  <section class="phero">
-    <div>
-      <div class="eyebrow">Personal project</div>
-      <h1 style="font-size:clamp(2rem,4vw,3rem)">Automated world news monitor</h1>
-      <p class="lead">Every night, a self-hosted server reads 117 sources from around the world, has a local AI sort and summarise them, and publishes a report and a mobile app by morning.</p>
-    </div>
-    <img src="../../assets/img/veille-carte.jpg" alt="Automated world news monitor">
+<main id="main">
+<div class="wrap" id="top">
+  <div class="crumbs"><a href="../index.html#projets">← All projects</a></div>
+  <section class="phero rv">
+    <p class="eyebrow">Personal project</p>
+    <h1>Automated world news monitor</h1>
+    <p class="lead">Every night, a self-hosted server reads 117 sources from around the world, has a local AI sort and summarise them, and publishes a report and a mobile app by morning.</p>
   </section>
-  <div class="prose">
-    <h2>Goal</h2><p>Follow world news from the last 24 hours: political instability, conflicts, threatened economic sectors, tourism, disasters and health. Sources are balanced across 7 regions and go beyond major outlets.</p><h2>How it works: 4 steps every night</h2><ol><li><strong>Collection (10:30 pm):</strong> RSS feeds and GDELT, 24-hour filter and de-duplication.</li><li><strong>Pre-filtering (10:50 pm):</strong> the local AI scores each article's relevance, with a quota per region.</li><li><strong>Summaries (2:30 am):</strong> French summary, extraction of topic, countries, sectors, severity and trend, then grouping into events.</li><li><strong>Report (6:00 am):</strong> a large language model writes the overview, published as Markdown and JSON.</li></ol><p>PostgreSQL acts as a state machine: each article moves from “new” to “kept” or “rejected”, then to “summarised”. Quotas make sure everything finishes overnight on an 8 GB laptop, using free services only.</p></div>
-  <div class="figs"><figure><img src="../../assets/img/veille-carte.jpg" alt="Map tab: affected countries, coloured by severity." loading="lazy"><figcaption>Map tab: affected countries, coloured by severity.</figcaption></figure><figure><img src="../../assets/img/veille-aujourdhui.jpg" alt="Today tab: “In brief” overview and filterable events." loading="lazy"><figcaption>Today tab: “In brief” overview and filterable events.</figcaption></figure></div>
-  <div class="prose"><h2>The app</h2><p>An installable web app (PWA), framework-free and usable offline, with three tabs: today's news, a world map and 7-day trends. <a href="https://simaxbond.github.io/veille-nuit/app/">Open the app</a> · <a href="https://github.com/SiMaxBond/veille-nuit">see the code</a>.</p>
-    <div class="skills"><span>Automation</span><span>Databases</span><span>Local AI</span><span>Self-hosting</span><span>Web development</span></div>
+  <figure class="cover rv"><img src="../../assets/img/veille-carte.jpg" alt="Automated world news monitor"></figure>
+  <div class="facts rv"><div><span>Server</span><b>Old laptop, Ubuntu</b></div><div><span>Orchestration</span><b>n8n · Docker</b></div><div><span>Data</span><b>PostgreSQL 16</b></div><div><span>AI</span><b>Ollama · Groq</b></div></div>
+  <div class="article">
+    <aside class="toc" aria-label="Contents"><p>Contents</p><ol><li><a href="#goal">Goal</a></li><li><a href="#how-it-works-4-steps-every-night">How it works: 4 steps every night</a></li><li><a href="#the-app">The app</a></li></ol></aside>
+    <article class="prose">
+      <h2 id="goal">Goal</h2><p>Follow world news from the last 24 hours: political instability, conflicts, threatened economic sectors, tourism, disasters and health. Sources are balanced across 7 regions and go beyond major outlets.</p><h2 id="how-it-works-4-steps-every-night">How it works: 4 steps every night</h2><ol><li><strong>Collection (10:30 pm):</strong> RSS feeds and GDELT, 24-hour filter and de-duplication.</li><li><strong>Pre-filtering (10:50 pm):</strong> the local AI scores each article's relevance, with a quota per region.</li><li><strong>Summaries (2:30 am):</strong> French summary, extraction of topic, countries, sectors, severity and trend, then grouping into events.</li><li><strong>Report (6:00 am):</strong> a large language model writes the overview, published as Markdown and JSON.</li></ol><p>PostgreSQL acts as a state machine: each article moves from “new” to “kept” or “rejected”, then to “summarised”. Quotas make sure everything finishes overnight on an 8 GB laptop, using free services only.</p><div class="figs"><figure><img src="../../assets/img/veille-carte.jpg" alt="Map tab: affected countries, coloured by severity." loading="lazy"><figcaption>Map tab: affected countries, coloured by severity.</figcaption></figure><figure><img src="../../assets/img/veille-aujourdhui.jpg" alt="Today tab: “In brief” overview and filterable events." loading="lazy"><figcaption>Today tab: “In brief” overview and filterable events.</figcaption></figure></div><h2 id="the-app">The app</h2><p>An installable web app (PWA), framework-free and usable offline, with three tabs: today's news, a world map and 7-day trends. <a href="https://simaxbond.github.io/veille-nuit/app/">Open the app</a> · <a href="https://github.com/SiMaxBond/veille-nuit">see the code</a>.</p>
+      <div class="tools"><p>Tools and skills</p><div class="skills"><span>Automation</span><span>Databases</span><span>Local AI</span><span>Self-hosting</span><span>Web development</span></div></div>
+    </article>
   </div>
-  <nav class="next"><a href="bipede.html">← Biped robot legs that learn to walk</a><a href="pince.html">Gripper for a space robotic arm →</a></nav>
+  <nav class="next" aria-label="Previous project / Next project"><a href="bipede.html"><span>← Previous project</span><b>Biped robot legs that learn to walk</b></a><a href="pince.html"><span>Next project →</span><b>Gripper for a space robotic arm</b></a></nav>
 </div>
 </main>
-<footer><div class="wrap"><span>© 2026 Maxime Bondil</span><span><a href="https://github.com/SiMaxBond">GitHub</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Maxime Bondil</span><nav><a href="https://github.com/SiMaxBond">GitHub</a><a href="mailto:maxime.bondil@etu.sorbonne-universite.fr">E-mail</a><a href="#top">Back to top ↑</a></nav></div></footer>
 </body>
 </html>

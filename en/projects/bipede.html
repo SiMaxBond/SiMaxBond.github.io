@@ -2,43 +2,50 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Biped robot legs that learn to walk · Maxime Bondil</title>
 <meta name="description" content="80 cm humanoid legs that learn to walk with reinforcement learning, with an ankle joint I added.">
+<meta name="theme-color" content="#e8e8e4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141517" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Biped robot legs that learn to walk · Maxime Bondil">
 <meta property="og:description" content="80 cm humanoid legs that learn to walk with reinforcement learning, with an ankle joint I added.">
-<meta property="og:image" content="https://simaxbond.github.io/assets/img/photo.png">
+<meta property="og:image" content="https://simaxbond.github.io/assets/img/photo.jpg">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../../assets/site.js" defer></script>
 </head>
 <body>
-<header class="site"><div class="wrap">
-  <a class="logo" href="../../en/index.html">Maxime Bondil<span>.</span></a>
-  <nav><a href="../../en/index.html#projets">Projects</a><a href="../../en/index.html#apropos">About</a><a href="../../en/index.html#contact">Contact</a><span class="lang"><a href="../../projets/bipede.html" hreflang="fr">FR</a> / <b>EN</b></span></nav>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<header class="site"><div class="bar">
+  <a class="logo" href="../../en/index.html"><i>MB</i><span>Maxime Bondil</span></a>
+  <nav class="main" aria-label="Navigation"><a href="../../en/index.html#projets">Projects</a><a class="opt" href="../../en/index.html#apropos">About</a><a href="../../en/index.html#contact">Contact</a><span class="lang"><a href="../../projets/bipede.html" hreflang="fr" lang="fr">FR</a><b>EN</b></span></nav>
 </div></header>
-<main>
-<div class="wrap">
-  <a class="back" href="../index.html#projets">← All projects</a>
-  <section class="phero">
-    <div>
-      <div class="eyebrow">Student project · Robotech, FabLab Sorbonne</div>
-      <h1 style="font-size:clamp(2rem,4vw,3rem)">Biped robot legs that learn to walk</h1>
-      <p class="lead">80 cm humanoid legs that learn to walk with reinforcement learning, with an ankle joint I added.</p>
-    </div>
-    <img src="../../assets/img/bipede-mujoco.jpg" alt="Biped robot legs that learn to walk" style="background:#1d232a;padding:0">
+<main id="main">
+<div class="wrap" id="top">
+  <div class="crumbs"><a href="../index.html#projets">← All projects</a></div>
+  <section class="phero rv">
+    <p class="eyebrow">Student project · Robotech, FabLab Sorbonne</p>
+    <h1>Biped robot legs that learn to walk</h1>
+    <p class="lead">80 cm humanoid legs that learn to walk with reinforcement learning, with an ankle joint I added.</p>
   </section>
-  <div class="prose">
-    <h2>Context</h2><p>The robot is based on the K-Bot, an open-source humanoid. Our team (Matthieu Vinet, Nicolas Durand and I) modified it and trains its gait in simulation before the physical build, which is waiting for university funding. More on the <a href="https://bipede.matthieu-vinet.fr/">project website</a>.</p><h2>My role</h2><ul><li><strong>Extra degree of freedom in the foot:</strong> design of an ankle roll joint, missing from the original K-Bot, to test whether the gait becomes more human-like.</li><li><strong>Experiments in MuJoCo:</strong> training and testing walking policies on 4096 parallel simulated environments.</li></ul></div>
-  <div class="figs"><figure class="wide"><video src="../../assets/img/bipede-mujoco.mp4" poster="../../assets/img/bipede-mujoco.jpg" controls muted loop playsinline preload="metadata"></video><figcaption>Walking progress in simulation, from the first gait to smoothed motor commands.</figcaption></figure></div>
-  <div class="prose"><h2>Simulation results</h2><p>Straight walking reached after 58 trials. A single policy walks forward, sideways and turns around from a gamepad. The robot withstands a 60 N push, against an 80 N target.</p>
-    <div class="skills"><span>Reinforcement learning</span><span>Physics simulation</span><span>Mechanical design</span><span>Teamwork</span></div>
+  <figure class="cover dark rv"><img src="../../assets/img/bipede-mujoco.jpg" alt="Biped robot legs that learn to walk"></figure>
+  <div class="facts rv"><div><span>Dates</span><b>Sep 2026 – Jan 2027</b></div><div><span>Team</span><b>M. Vinet, M. Bondil, N. Durand</b></div><div><span>Robot</span><b>80 cm · 17 kg · 12 motors</b></div><div><span>Tools</span><b>MuJoCo · PPO · CAD</b></div></div>
+  <div class="article">
+    <aside class="toc" aria-label="Contents"><p>Contents</p><ol><li><a href="#context">Context</a></li><li><a href="#my-role">My role</a></li><li><a href="#simulation-results">Simulation results</a></li></ol></aside>
+    <article class="prose">
+      <h2 id="context">Context</h2><p>The robot is based on the K-Bot, an open-source humanoid. Our team (Matthieu Vinet, Nicolas Durand and I) modified it and trains its gait in simulation before the physical build, which is waiting for university funding. More on the <a href="https://bipede.matthieu-vinet.fr/">project website</a>.</p><h2 id="my-role">My role</h2><ul><li><strong>Extra degree of freedom in the foot:</strong> design of an ankle roll joint, missing from the original K-Bot, to test whether the gait becomes more human-like.</li><li><strong>Experiments in MuJoCo:</strong> training and testing walking policies on 4096 parallel simulated environments.</li></ul><div class="figs"><figure class="wide"><video src="../../assets/img/bipede-mujoco.mp4" poster="../../assets/img/bipede-mujoco.jpg" controls muted loop playsinline preload="metadata"></video><figcaption>Walking progress in simulation, from the first gait to smoothed motor commands.</figcaption></figure></div><h2 id="simulation-results">Simulation results</h2><p>Straight walking reached after 58 trials. A single policy walks forward, sideways and turns around from a gamepad. The robot withstands a 60 N push, against an 80 N target.</p>
+      <div class="tools"><p>Tools and skills</p><div class="skills"><span>Reinforcement learning</span><span>Physics simulation</span><span>Mechanical design</span><span>Teamwork</span></div></div>
+    </article>
   </div>
-  <nav class="next"><a href="changeur-outil.html">← Automatic tool changer for a UR5e</a><a href="veille-mondiale.html">Automated world news monitor →</a></nav>
+  <nav class="next" aria-label="Previous project / Next project"><a href="changeur-outil.html"><span>← Previous project</span><b>Automatic tool changer for a UR5e</b></a><a href="veille-mondiale.html"><span>Next project →</span><b>Automated world news monitor</b></a></nav>
 </div>
 </main>
-<footer><div class="wrap"><span>© 2026 Maxime Bondil</span><span><a href="https://github.com/SiMaxBond">GitHub</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Maxime Bondil</span><nav><a href="https://github.com/SiMaxBond">GitHub</a><a href="mailto:maxime.bondil@etu.sorbonne-universite.fr">E-mail</a><a href="#top">Back to top ↑</a></nav></div></footer>
 </body>
 </html>

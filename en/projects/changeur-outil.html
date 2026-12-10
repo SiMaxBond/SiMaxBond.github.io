@@ -2,43 +2,50 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Automatic tool changer for a UR5e · Maxime Bondil</title>
 <meta name="description" content="Let a UR5e collaborative arm pick up and swap objects and material samples on its own, safely and quickly.">
+<meta name="theme-color" content="#e8e8e4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141517" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Automatic tool changer for a UR5e · Maxime Bondil">
 <meta property="og:description" content="Let a UR5e collaborative arm pick up and swap objects and material samples on its own, safely and quickly.">
-<meta property="og:image" content="https://simaxbond.github.io/assets/img/photo.png">
+<meta property="og:image" content="https://simaxbond.github.io/assets/img/photo.jpg">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../../assets/site.js" defer></script>
 </head>
 <body>
-<header class="site"><div class="wrap">
-  <a class="logo" href="../../en/index.html">Maxime Bondil<span>.</span></a>
-  <nav><a href="../../en/index.html#projets">Projects</a><a href="../../en/index.html#apropos">About</a><a href="../../en/index.html#contact">Contact</a><span class="lang"><a href="../../projets/changeur-outil.html" hreflang="fr">FR</a> / <b>EN</b></span></nav>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<header class="site"><div class="bar">
+  <a class="logo" href="../../en/index.html"><i>MB</i><span>Maxime Bondil</span></a>
+  <nav class="main" aria-label="Navigation"><a href="../../en/index.html#projets">Projects</a><a class="opt" href="../../en/index.html#apropos">About</a><a href="../../en/index.html#contact">Contact</a><span class="lang"><a href="../../projets/changeur-outil.html" hreflang="fr" lang="fr">FR</a><b>EN</b></span></nav>
 </div></header>
-<main>
-<div class="wrap">
-  <a class="back" href="../index.html#projets">← All projects</a>
-  <section class="phero">
-    <div>
-      <div class="eyebrow">School project, team of 4 · client: Renault</div>
-      <h1 style="font-size:clamp(2rem,4vw,3rem)">Automatic tool changer for a UR5e</h1>
-      <p class="lead">Let a UR5e collaborative arm pick up and swap objects and material samples on its own, safely and quickly.</p>
-    </div>
-    <img src="../../assets/img/atc-cellule-ur5e.jpg" alt="Automatic tool changer for a UR5e">
+<main id="main">
+<div class="wrap" id="top">
+  <div class="crumbs"><a href="../index.html#projets">← All projects</a></div>
+  <section class="phero rv">
+    <p class="eyebrow">School project, team of 4 · client: Renault</p>
+    <h1>Automatic tool changer for a UR5e</h1>
+    <p class="lead">Let a UR5e collaborative arm pick up and swap objects and material samples on its own, safely and quickly.</p>
   </section>
-  <div class="prose">
-    <h2>The challenge</h2><p>Two goals: design an automatic tool changer that is safe, fast, light and compact, and a more ergonomic sample holder that carries more samples. I took part in every part of the project, from the state of the art to the prototypes.</p><h2>Design constraints</h2><p>The tool changer had to cope with positioning uncertainty in space: the error on the library position (about 3 mm) adds up with the robot's, up to 6 mm in translation and 12° in rotation. It also had to stay as mechanically simple as possible: no motor or electronics in the library, only an electromagnet and a detection button on the robot side.</p><div class="pc"><div><h3>What it enables</h3><ul><li>A library with no electronics, on an aluminium-profile frame, that an operator can move and reposition without fine calibration.</li><li>A passive, robust system: 12 mm chamfers re-centre the tool on their own as it approaches.</li><li>One fastener for every object, real or 3D-printed, and few parts to make.</li></ul></div><div><h3>What it costs</h3><ul><li>Larger guides and chamfers, so a bulkier tool changer.</li><li>A detection button to confirm the tool is properly seated.</li><li>Final accuracy limited by the geometry, with no active correction.</li></ul></div></div><h2>Approach</h2><ul><li><strong>Tool changer:</strong> one part on the robot, one female part shared by every object, and an adapter built into each object at the modelling stage. A magnet that holds when unpowered keeps the object in a power cut.</li><li><strong>Object library:</strong> storage with no electronics on an aluminium-profile frame, positioned with a reachability study between collision risk and singularity.</li><li><strong>Sample holder:</strong> 12 samples of 100 × 100 mm, removable quickly and with one hand.</li></ul></div>
-  <div class="figs"><figure><img src="../../assets/img/atc-coupe-changeur.jpg" alt="Cross-section of the tool changer: electromagnet, iron plate and detection button." loading="lazy"><figcaption>Cross-section of the tool changer: electromagnet, iron plate and detection button.</figcaption></figure><figure><img src="../../assets/img/atc-etude-statique.jpg" alt="Static study of the library clamp under 5 kg." loading="lazy"><figcaption>Static study of the library clamp under 5 kg.</figcaption></figure><figure><img src="../../assets/img/atc-bibliotheque.jpg" alt="Profile-frame library holding two objects." loading="lazy"><figcaption>Profile-frame library holding two objects.</figcaption></figure></div>
-  <div class="prose"><h2>Outcome</h2><p>A safe tool changer, a prototyped library and a working sample holder. Under 5 kg, the library clamp stays 124 times below its yield strength. Deliverables: drawings, 3D models, prototypes, user manual and video, in a school version and an industrial version.</p>
-    <div class="skills"><span>Mechanical design</span><span>Collaborative robotics</span><span>Rapid prototyping</span><span>Industrial client</span></div>
+  <figure class="cover rv"><img src="../../assets/img/atc-cellule-ur5e.jpg" alt="Automatic tool changer for a UR5e"></figure>
+  <div class="facts rv"></div>
+  <div class="article">
+    <aside class="toc" aria-label="Contents"><p>Contents</p><ol><li><a href="#the-challenge">The challenge</a></li><li><a href="#design-constraints">Design constraints</a></li><li><a href="#approach">Approach</a></li><li><a href="#outcome">Outcome</a></li></ol></aside>
+    <article class="prose">
+      <h2 id="the-challenge">The challenge</h2><p>Two goals: design an automatic tool changer that is safe, fast, light and compact, and a more ergonomic sample holder that carries more samples. I took part in every part of the project, from the state of the art to the prototypes.</p><h2 id="design-constraints">Design constraints</h2><p>The tool changer had to cope with positioning uncertainty in space: the error on the library position (about 3 mm) adds up with the robot's, up to 6 mm in translation and 12° in rotation. It also had to stay as mechanically simple as possible: no motor or electronics in the library, only an electromagnet and a detection button on the robot side.</p><div class="pc"><div><h3>What it enables</h3><ul><li>A library with no electronics, on an aluminium-profile frame, that an operator can move and reposition without fine calibration.</li><li>A passive, robust system: 12 mm chamfers re-centre the tool on their own as it approaches.</li><li>One fastener for every object, real or 3D-printed, and few parts to make.</li></ul></div><div><h3>What it costs</h3><ul><li>Larger guides and chamfers, so a bulkier tool changer.</li><li>A detection button to confirm the tool is properly seated.</li><li>Final accuracy limited by the geometry, with no active correction.</li></ul></div></div><h2 id="approach">Approach</h2><ul><li><strong>Tool changer:</strong> one part on the robot, one female part shared by every object, and an adapter built into each object at the modelling stage. A magnet that holds when unpowered keeps the object in a power cut.</li><li><strong>Object library:</strong> storage with no electronics on an aluminium-profile frame, positioned with a reachability study between collision risk and singularity.</li><li><strong>Sample holder:</strong> 12 samples of 100 × 100 mm, removable quickly and with one hand.</li></ul><div class="figs"><figure><img src="../../assets/img/atc-coupe-changeur.jpg" alt="Cross-section of the tool changer: electromagnet, iron plate and detection button." loading="lazy"><figcaption>Cross-section of the tool changer: electromagnet, iron plate and detection button.</figcaption></figure><figure><img src="../../assets/img/atc-etude-statique.jpg" alt="Static study of the library clamp under 5 kg." loading="lazy"><figcaption>Static study of the library clamp under 5 kg.</figcaption></figure><figure><img src="../../assets/img/atc-bibliotheque.jpg" alt="Profile-frame library holding two objects." loading="lazy"><figcaption>Profile-frame library holding two objects.</figcaption></figure></div><h2 id="outcome">Outcome</h2><p>A safe tool changer, a prototyped library and a working sample holder. Under 5 kg, the library clamp stays 124 times below its yield strength. Deliverables: drawings, 3D models, prototypes, user manual and video, in a school version and an industrial version.</p>
+      <div class="tools"><p>Tools and skills</p><div class="skills"><span>Mechanical design</span><span>Collaborative robotics</span><span>Rapid prototyping</span><span>Industrial client</span></div></div>
+    </article>
   </div>
-  <nav class="next"><a href="pince.html">← Gripper for a space robotic arm</a><a href="bipede.html">Biped robot legs that learn to walk →</a></nav>
+  <nav class="next" aria-label="Previous project / Next project"><a href="pince.html"><span>← Previous project</span><b>Gripper for a space robotic arm</b></a><a href="bipede.html"><span>Next project →</span><b>Biped robot legs that learn to walk</b></a></nav>
 </div>
 </main>
-<footer><div class="wrap"><span>© 2026 Maxime Bondil</span><span><a href="https://github.com/SiMaxBond">GitHub</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Maxime Bondil</span><nav><a href="https://github.com/SiMaxBond">GitHub</a><a href="mailto:maxime.bondil@etu.sorbonne-universite.fr">E-mail</a><a href="#top">Back to top ↑</a></nav></div></footer>
 </body>
 </html>

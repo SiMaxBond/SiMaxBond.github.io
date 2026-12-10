@@ -152,164 +152,214 @@ P.append(dict(slug='veille-mondiale', img='veille-carte.jpg', fit='cover',
    skills=['Automation','Databases','Local AI','Self-hosting','Web development'])))
 
 # ---------------------------------------------------------------- templates
+import re, unicodedata
+
 def esc(s): return s.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;').replace('"','&quot;')
 
-def head(lang, title, desc, root):
+def slugify(s):
+    s = re.sub(r'<[^>]+>', '', s)
+    s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
+    return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-') or 'section'
+
+# UI strings owned by the layout (content strings live in T / P above)
+U = {
+ 'fr': dict(skip='Aller au contenu', avail='Ouvert aux stages · 2027', place='Paris · Polytech Sorbonne',
+            sec_projects='Sélection', sec_about='Profil', sec_contact='Me contacter', write='Écrire un e-mail',
+            toc='Sommaire', tools='Outils et compétences', prev='Projet précédent', next='Projet suivant', top='Haut de page',
+            course_label='Projets de cours'),
+ 'en': dict(skip='Skip to content', avail='Open to internships · 2027', place='Paris · Polytech Sorbonne',
+            sec_projects='Selected work', sec_about='Profile', sec_contact='Get in touch', write='Send an email',
+            toc='Contents', tools='Tools and skills', prev='Previous project', next='Next project', top='Back to top',
+            course_label='Coursework'),
+}
+
+def head(lang, title, desc, root, extra=''):
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
+<meta name="theme-color" content="#e8e8e4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141517" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="https://simaxbond.github.io/assets/img/photo.png">
+<meta property="og:image" content="https://simaxbond.github.io/assets/img/photo.jpg">
 <link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="{root}assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="{root}assets/site.js" defer></script>
 </head>
 <body>
-'''
+<a class="skip" href="#main">{U[lang]['skip']}</a>
+{extra}'''
 
 def header(lang, root, other_href):
     t = T[lang]; home = root + ('' if lang == 'fr' else 'en/')
-    fr = '<b>FR</b>' if lang == 'fr' else f'<a href="{other_href}" hreflang="fr">FR</a>'
-    en = '<b>EN</b>' if lang == 'en' else f'<a href="{other_href}" hreflang="en">EN</a>'
-    return f'''<header class="site"><div class="wrap">
-  <a class="logo" href="{home}index.html">Maxime Bondil<span>.</span></a>
-  <nav><a href="{home}index.html#projets">{t['projects']}</a><a href="{home}index.html#apropos">{t['about']}</a><a href="{home}index.html#contact">{t['contact']}</a><span class="lang">{fr} / {en}</span></nav>
+    fr = '<b>FR</b>' if lang == 'fr' else f'<a href="{other_href}" hreflang="fr" lang="fr">FR</a>'
+    en = '<b>EN</b>' if lang == 'en' else f'<a href="{other_href}" hreflang="en" lang="en">EN</a>'
+    return f'''<header class="site"><div class="bar">
+  <a class="logo" href="{home}index.html"><i>MB</i><span>Maxime Bondil</span></a>
+  <nav class="main" aria-label="Navigation"><a href="{home}index.html#projets">{t['projects']}</a><a class="opt" href="{home}index.html#apropos">{t['about']}</a><a href="{home}index.html#contact">{t['contact']}</a><span class="lang">{fr}{en}</span></nav>
 </div></header>
 '''
 
-def footer():
-    return '<footer><div class="wrap"><span>© 2026 Maxime Bondil</span><span><a href="https://github.com/SiMaxBond">GitHub</a></span></div></footer>\n</body>\n</html>\n'
+def footer(lang='fr'):
+    return f'''<footer><div class="wrap"><span>© 2026 Maxime Bondil</span><nav><a href="{GITHUB}">GitHub</a><a href="mailto:{EMAIL}">E-mail</a><a href="#top">{U[lang]['top']} ↑</a></nav></div></footer>
+</body>
+</html>
+'''
 
-def card(p, lang, base):
+def card(p, lang, base, n):
     c = p[lang]
-    style = ' style="background:#1d232a"' if p.get('dark') else ''
-    fit = '' if p['fit'] == 'contain' else ' style="object-fit:cover;padding:0"'
-    carto = ''.join(f'<div><span>{k}</span><b>{v}</b></div>' for k, v in c['carto'])
-    return f'''      <a class="card" href="{base}{p['slug']}.html">
-        <div class="vis"{style}><img src="{ROOT_IMG}{p['img']}" alt="{esc(c['title'])}" loading="lazy"{fit}></div>
+    cls = 'vis' + (' dark' if p.get('dark') else '') + ('' if p['fit'] == 'contain' else ' cover')
+    specs = ''.join(f'<span><i>{k}</i>{v}</span>' for k, v in c['carto'])
+    feature = ' feature' if n == 0 else ''  # first project spans the row, the rest sit three across
+    return f'''      <a class="card{feature} rv" style="--d:{(n % 2) * .08:.2f}s" href="{base}{p['slug']}.html">
+        <div class="{cls}"><img src="{ROOT_IMG}{p['img']}" alt="{esc(c['title'])}" loading="lazy"><span class="num">{n + 1:02d}</span><span class="go" aria-hidden="true">→</span></div>
         <div class="body"><div class="tag">{c['tag']}</div>
           <h3>{c['title']}</h3>
-          <p>{c['card']}</p></div>
+          <p>{c['card']}</p>
+          <div class="specs">{specs}</div></div>
       </a>
 '''
 
 def home(lang):
     global ROOT_IMG
-    t = T[lang]; root = '' if lang == 'fr' else '../'
+    t = T[lang]; u = U[lang]; root = '' if lang == 'fr' else '../'
     ROOT_IMG = root + 'assets/img/'
     base = 'projets/' if lang == 'fr' else 'projects/'
     other = '../index.html' if lang == 'en' else 'en/index.html'
-    cards = ''.join(card(p, lang, base) for p in P)
+    cards = ''.join(card(p, lang, base, n) for n, p in enumerate(P))
     now = ''.join(f'<li>{x}</li>' for x in t['now_items'])
-    courses = ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in t['courses'])
+    courses = ''.join(f'<li><em>{k + 1:02d}</em><b>{a}</b><span>{b}</span></li>' for k, (a, b) in enumerate(t['courses']))
     skills = ''.join(f'<span>{s}</span>' for s in SKILLS[lang])
-    return head(lang, t['title'], t['desc'], root) + header(lang, root, other) + f'''<main>
-<div class="wrap">
+    loop = ''.join(f'<span>{s}</span>' for s in SKILLS[lang])
+    cv = f'{root}assets/cv/Maxime_Bondil_CV.pdf'
+    return head(lang, t['title'], t['desc'], root, '<div class="bg-grid" aria-hidden="true"></div>\n') + header(lang, root, other) + f'''<main id="main">
+<div class="wrap" id="top">
   <section class="hero" id="accueil">
-    <div class="id">
-      <img class="photo" src="{root}assets/img/photo.png" alt="{t['photo_alt']}" width="267" height="337">
+    <div class="tile intro rv">
+      <div class="avail"><span class="pulse" aria-hidden="true"></span>{u['avail']}</div>
       <div>
-        <div class="eyebrow">{t['eyebrow']}</div>
-        <h1>Maxime Bondil</h1>
+        <p class="eyebrow">{t['eyebrow']}</p>
+        <h1>Maxime <em>Bondil</em></h1>
         <p class="lead">{t['lead']}</p>
-        <div class="cta"><a class="btn primary" href="{root}assets/cv/Maxime_Bondil_CV.pdf">{t['cv']}</a></div>
+        <div class="cta"><a class="btn primary" href="{cv}">{t['cv']} <span class="arr">↓</span></a><a class="btn" href="#projets">{t['projects']} <span class="arr">→</span></a></div>
       </div>
     </div>
+    <figure class="tile portrait rv" style="--d:.08s"><img src="{root}assets/img/photo.jpg" alt="{t['photo_alt']}" width="640" height="900"><figcaption><span>{u['place']}</span><span>2025 → 2028</span></figcaption></figure>
+    <div class="tile now rv" style="--d:.16s"><h2><span class="pulse" aria-hidden="true"></span>{t['now']}</h2><ul>{now}</ul></div>
   </section>
-
-  <section id="projets">
-    <div class="sechead"><h2>{t['projects']}</h2><p>{t['main_count']}</p></div>
-    <div class="now"><span>{t['now']}</span><ul>{now}</ul></div>
+</div>
+<div class="marquee" aria-hidden="true"><div class="track">{loop}{loop}</div></div>
+<div class="wrap">
+  <section class="block" id="projets">
+    <div class="sechead rv"><div><p class="eyebrow">{u['sec_projects']}</p><h2>{t['projects']}</h2></div><p>{t['main_count']}</p></div>
     <div class="grid">
 {cards}    </div>
-    <div class="course">
-      <div class="sechead"><h2>{t['course']}</h2><p>{t['course_sub']}</p></div>
+    <div class="course rv">
+      <h3>{t['course']} · {t['course_sub']}</h3>
       <ul>{courses}</ul>
     </div>
   </section>
 
-  <section class="about" id="apropos">
-    <div>
-      <div class="sechead"><h2>{t['about']}</h2></div>
+  <section class="block about" id="apropos">
+    <div class="tile rv">
+      <p class="eyebrow">{u['sec_about']}</p>
+      <h2>{t['about']}</h2>
       <p>{t['about_text']}</p>
       <div class="skills">{skills}</div>
     </div>
-    <div class="contact" id="contact">
-      <h2>{t['contact']}</h2>
-      <p>{t['contact_text']}</p>
-      <code><a href="mailto:{EMAIL}" style="text-decoration:none">{EMAIL}</a></code>
-      <div class="cta" style="margin-top:8px"><a class="btn" href="{root}assets/cv/Maxime_Bondil_CV.pdf">CV (PDF)</a><a class="btn" href="{GITHUB}">GitHub</a></div>
+    <div class="tile contact rv" id="contact" style="--d:.08s">
+      <div>
+        <p class="eyebrow">{u['sec_contact']}</p>
+        <h2>{t['contact']}</h2>
+        <p>{t['contact_text']}</p>
+        <a class="mail" href="mailto:{EMAIL}">{EMAIL}</a>
+      </div>
+      <div class="cta" style="margin-top:0"><a class="btn primary" href="mailto:{EMAIL}">{u['write']} <span class="arr">→</span></a><a class="btn" href="{cv}">CV (PDF)</a><a class="btn" href="{GITHUB}">GitHub</a></div>
     </div>
   </section>
 </div>
 </main>
-''' + footer()
+''' + footer(lang)
 
 def project(p, lang, i):
-    t = T[lang]; c = p[lang]
+    t = T[lang]; u = U[lang]; c = p[lang]
     root = '../' if lang == 'fr' else '../../'
     img = root + 'assets/img/'
     other = (f"../en/projects/{p['slug']}.html" if lang == 'fr' else f"../../projets/{p['slug']}.html")
-    homeidx = 'index.html' if lang == 'fr' else 'index.html'
     facts = ''.join(f'<div><span>{k}</span><b>{v}</b></div>' for k, v in c['facts'])
-    parts = []
+    parts, toc, seen = [], [], set()
+    def anchor(h):
+        a = slugify(h); k = 2
+        while a in seen: a = f'{slugify(h)}-{k}'; k += 1
+        seen.add(a); toc.append((a, h)); return a
     for h, b in c['body']:
         if h == 'FIGS':
-            figs = ''.join(f'<figure><img src="{img}{f}" alt="{esc(cap)}" loading="lazy"><figcaption>{cap}</figcaption></figure>' for f, cap in b)
-            parts.append(f'</div>\n  <div class="figs">{figs}</div>\n  <div class="prose">')
+            figs = ''.join(f'<figure><img src="{img}{f}" alt="{esc(re.sub(r"<[^>]+>", "", cap))}" loading="lazy"><figcaption>{cap}</figcaption></figure>' for f, cap in b)
+            parts.append(f'<div class="figs">{figs}</div>')
         elif h == 'VIDEO':
-            parts.append(f'</div>\n  <div class="figs"><figure class="wide"><video src="{img}bipede-mujoco.mp4" poster="{img}bipede-mujoco.jpg" controls muted loop playsinline preload="metadata"></video><figcaption>{b}</figcaption></figure></div>\n  <div class="prose">')
+            parts.append(f'<div class="figs"><figure class="wide"><video src="{img}bipede-mujoco.mp4" poster="{img}bipede-mujoco.jpg" controls muted loop playsinline preload="metadata"></video><figcaption>{b}</figcaption></figure></div>')
+        elif h in ('HTML', ''):
+            parts.append(b)
         elif b == 'CMP':
             hd, rows = c['cmp']
             th = ''.join(f'<th{" class=\"win\"" if k == 2 else ""}>{x}</th>' for k, x in enumerate(hd))
             tr = ''.join(f'<tr><th>{r[0]}</th><td>{r[1]}</td><td class="win">{r[2]}</td></tr>' for r in rows)
-            parts.append(f'<h2>{h}</h2><div class="cmp"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>')
+            parts.append(f'<h2 id="{anchor(h)}">{h}</h2><div class="cmp"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>')
         else:
-            parts.append(f'<h2>{h}</h2>{b}')
+            # a leading kicker paragraph is lifted above the heading
+            m = re.match(r'\s*(<p class="kicker">.*?</p>)(.*)', b, re.S)
+            kick, rest = (m.group(1), m.group(2)) if m else ('', b)
+            parts.append(f'{kick}<h2 id="{anchor(h)}">{h}</h2>{rest}')
     skills = ''.join(f'<span>{s}</span>' for s in c['skills'])
+    tocl = ''.join(f'<li><a href="#{a}">{re.sub(r"<[^>]+>", "", h)}</a></li>' for a, h in toc)
     prev_p = P[i - 1]; next_p = P[(i + 1) % len(P)]
-    hero_style = ' style="background:#1d232a;padding:0"' if p.get('dark') else ''
-    return head(lang, f"{c['title']} · Maxime Bondil", c['lead'], root) + header(lang, root, other) + f'''<main>
-<div class="wrap">
-  <a class="back" href="../{homeidx}#projets">{t['back']}</a>
-  <section class="phero">
-    <div>
-      <div class="eyebrow">{c['eyebrow']}</div>
-      <h1 style="font-size:clamp(2rem,4vw,3rem)">{c['title']}</h1>
-      <p class="lead">{c['lead']}</p>
-    </div>
-    <img src="{img}{p['img']}" alt="{esc(c['title'])}"{hero_style}>
+    cover_cls = 'cover' + (' dark' if p.get('dark') else '')
+    homeidx = '../index.html'
+    return head(lang, f"{c['title']} · Maxime Bondil", c['lead'], root, '<div class="progress" aria-hidden="true"></div>\n<div class="bg-grid" aria-hidden="true"></div>\n') + header(lang, root, other) + f'''<main id="main">
+<div class="wrap" id="top">
+  <div class="crumbs"><a href="{homeidx}#projets">{t['back']}</a></div>
+  <section class="phero rv">
+    <p class="eyebrow">{c['eyebrow']}</p>
+    <h1>{c['title']}</h1>
+    <p class="lead">{c['lead']}</p>
   </section>
-  <div class="prose">
-    {''.join(parts)}
-    <div class="skills">{skills}</div>
+  <figure class="{cover_cls} rv"><img src="{img}{p['img']}" alt="{esc(c['title'])}"></figure>
+  <div class="facts rv">{facts}</div>
+  <div class="article">
+    <aside class="toc" aria-label="{u['toc']}"><p>{u['toc']}</p><ol>{tocl}</ol></aside>
+    <article class="prose">
+      {''.join(parts)}
+      <div class="tools"><p>{u['tools']}</p><div class="skills">{skills}</div></div>
+    </article>
   </div>
-  <nav class="next"><a href="{prev_p['slug']}.html">← {prev_p[lang]['title']}</a><a href="{next_p['slug']}.html">{next_p[lang]['title']} →</a></nav>
+  <nav class="next" aria-label="{u['prev']} / {u['next']}"><a href="{prev_p['slug']}.html"><span>← {u['prev']}</span><b>{prev_p[lang]['title']}</b></a><a href="{next_p['slug']}.html"><span>{u['next']} →</span><b>{next_p[lang]['title']}</b></a></nav>
 </div>
 </main>
-''' + footer()
+''' + footer(lang)
 
 # ---------------------------------------------------------------- write
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(f'{OUT}/assets/img'); os.makedirs(f'{OUT}/assets/cv')
 os.makedirs(f'{OUT}/projets'); os.makedirs(f'{OUT}/en/projects')
 shutil.copy(f'{SRC}/style.css', f'{OUT}/assets/style.css')
+shutil.copy(f'{SRC}/site.js', f'{OUT}/assets/site.js')
 shutil.copy(CV, f'{OUT}/assets/cv/Maxime_Bondil_CV.pdf')
 for f in os.listdir(IMG):
     shutil.copy(f'{IMG}/{f}', f'{OUT}/assets/img/{f}')
-open(f'{OUT}/assets/img/favicon.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#15212b"/><text x="16" y="22" font-family="Arial,sans-serif" font-weight="800" font-size="15" fill="#fff" text-anchor="middle">MB</text><circle cx="26" cy="22" r="2" fill="#c2410c"/></svg>')
+open(f'{OUT}/assets/img/favicon.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#16181b"/><text x="16" y="20.5" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#e8e8e4" text-anchor="middle">MB</text></svg>')
 open(f'{OUT}/index.html', 'w').write(home('fr'))
 open(f'{OUT}/en/index.html', 'w').write(home('en'))
 for i, p in enumerate(P):
     open(f"{OUT}/projets/{p['slug']}.html", 'w').write(project(p, 'fr', i))
     open(f"{OUT}/en/projects/{p['slug']}.html", 'w').write(project(p, 'en', i))
 open(f'{OUT}/.nojekyll', 'w').write('')
-open(f'{OUT}/README.md', 'w').write("# Portfolio de Maxime Bondil\n\nSite statique publié sur GitHub Pages : https://simaxbond.github.io\n\n- `index.html` : accueil en français, `en/` : version anglaise\n- `projets/` et `en/projects/` : une page par projet\n- `assets/` : feuille de style, images et CV\n")
+open(f'{OUT}/README.md', 'w').write("# Portfolio de Maxime Bondil\n\nSite statique publié sur GitHub Pages : https://simaxbond.github.io\n\n- `index.html` : accueil en français, `en/` : version anglaise\n- `projets/` et `en/projects/` : une page par projet\n- `assets/` : feuille de style, script, images et CV\n")
 print('ok')
